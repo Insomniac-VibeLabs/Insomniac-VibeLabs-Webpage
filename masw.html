@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MASW: take a suspicious file apart without running it | Insomniac-VibeLabs</title>
+<meta name="description" content="MASW is an open source (MIT) malware analyzer and signature writer for Windows and Linux. It reads a suspicious file without running it, then turns what you pick into YARA, Sigma, Suricata, Snort and ClamAV rules.">
+<link rel="canonical" href="https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/masw.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="og:url" content="https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/masw.html">
+<meta property="og:site_name" content="Insomniac-VibeLabs">
+<meta property="og:image" content="https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/og-masw.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Diagram of an odd file going into MASW, shown as a skull with a crosshair for an eye inside a dotted box, and a checked list of rules coming out the other side.">
+<meta property="og:title" content="MASW: take a suspicious file apart without running it">
+<meta property="og:description" content="Drop in a suspicious file, see what it is up to without running it, and turn the interesting parts into YARA, Sigma, Suricata, Snort and ClamAV rules. Open source, for Windows and Linux.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MASW: take a suspicious file apart without running it">
+<meta name="twitter:description" content="Drop in a suspicious file, see what it is up to without running it, and turn the interesting parts into YARA, Sigma, Suricata, Snort and ClamAV rules. Open source, for Windows and Linux.">
+<meta name="twitter:image" content="https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/og-masw.png">
+<meta name="twitter:image:alt" content="Diagram of an odd file going into MASW, shown as a skull with a crosshair for an eye inside a dotted box, and a checked list of rules coming out the other side.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070d12">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "MASW: take a suspicious file apart without running it",
+      "description": "MASW is an open source (MIT) malware analyzer and signature writer for Windows and Linux. It reads a suspicious file without running it, then turns what you pick into YARA, Sigma, Suricata, Snort and ClamAV rules.",
+      "image": [
+        "https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/og-masw.png"
+      ],
+      "datePublished": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Insomniac-VibeLabs",
+        "url": "https://github.com/Insomniac-VibeLabs"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Insomniac-VibeLabs",
+        "url": "https://github.com/Insomniac-VibeLabs"
+      },
+      "mainEntityOfPage": "https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/masw.html",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "MASW",
+      "description": "Static malware analysis for Windows and Linux files. Inspect strings, code, certificates and behavior without running the sample, simulate it on a software-only processor, and write YARA, Sigma, Suricata, Snort, ClamAV and STIX signatures. Young project, no independent review.",
+      "url": "https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/masw.html",
+      "codeRepository": "https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer",
+      "programmingLanguage": [
+        "Python",
+        "Rust"
+      ],
+      "license": "https://opensource.org/license/mit",
+      "keywords": "detection engineering, DFIR, disassembler, IOC, local LLM, malware analysis, MISP, MITRE ATT&CK, PCAP, Sigma, Snort, static analysis, Suricata, threat hunting, threat intelligence, YARA",
+      "author": {
+        "@type": "Organization",
+        "name": "Insomniac-VibeLabs",
+        "url": "https://github.com/Insomniac-VibeLabs"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is MASW, in plain terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's a desktop program for looking inside files you don't trust. You drop in a program, a script, or an archive full of them, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it run the malware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The file is read, never started. Simulate comes closest: it follows the program one instruction at a time on a processor that exists only in software, inside a pretend Windows or Linux with no way out to your files or the internet. Scripts are only read too, and never handed to an interpreter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it tell me a file is safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and it won't try. Finding little only means that MASW found little. Packed malware hides most of itself until it runs, and a program can notice a simulation and behave. Red marks are a reason to look closer, not a verdict."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which rules can it write?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YARA, Sigma, Suricata, Snort 2.9 and 3, ClamAV, STIX 2.1, TCL and CSV. It warns about indicators that ordinary programs share, and it can test a YARA rule on a folder of files you trust. Test every rule before you deploy it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it send my files anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It never uploads a file. Threat feeds are downloaded and compared on your own computer, and online services are only asked about a hash when you press the button. Asking them about a domain or an address needs a second yes. The exception to keep in mind is AI: if you share a file's results with a cloud agent, whatever it reads goes to its provider. That's off until you turn it on, file by file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it run on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "64-bit Windows and Linux PCs, as one file with nothing to install. The Linux build is made for Ubuntu 22.04, Debian 12, Fedora, openSUSE or newer, and needs a kernel with Landlock (5.13 or later). It isn't code-signed, so Windows may grumble the first time. There's no macOS version, because the isolation isn't there yet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="subhead">
+  <div class="wrap">
+    <a class="back" href="./">&larr; <span class="org">Insomniac-VibeLabs</span></a>
+    <a href="./" aria-label="Insomniac-VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac-VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
+    <h1>MASW</h1>
+    <p class="tagline">Got a weird file? Don't double-click it.</p>
+    <img class="emblem" src="masw-logo.svg" alt="MASW logo: a skull in the crosshairs" width="200" height="200">
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>The short version</h2>
+    <p>MASW is short for Malware Analyzer and Signature Writer, and that's the whole job. You drop in a file that looks wrong, and it takes the file apart without running it: strings, certificates, code and likely behavior, with the interesting parts marked and a reason next to each mark. Then you pick the ones worth hunting for, and it writes the YARA, Sigma, Suricata, Snort or ClamAV rules for you. It's one file for Windows or Linux, nothing to install, and the code lives in <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer">Malware-Analyzer-and-Signature-Writer</a> on GitHub.</p>
+    <figure class="shot">
+      <img src="og-masw.png" width="1280" height="720" alt="Diagram of an odd file going into MASW, shown as a skull with a crosshair for an eye inside a dotted box, and a checked list of rules coming out the other side.">
+      <figcaption>Odd file in, rules out. Nothing gets double-clicked along the way.</figcaption>
+    </figure>
+    <p>Fair warning up front: it's young and it changes quickly. The simulation of Linux programs, for one, has only met harmless programs so far, not real malware. Test every signature before you deploy it.</p>
+  </section>
+
+  <section>
+    <h2>From weird file to working rule</h2>
+    <p>Here's roughly how a night with it goes. The screenshots all show MASW's own harmless test files.</p>
+    <ol class="diff">
+      <li><strong>Drop it in.</strong> A Windows or Linux program, a script, or an archive full of them. Password-protected archives are fine, since that's how samples usually travel.</li>
+      <li><strong>See what's marked.</strong> Behavior is mapped to MITRE ATT&amp;CK. Yellow means you could build a signature on it. Red means ordinary programs rarely do this, or it's on a malware or phishing feed. Red is a reason to look closer, not a verdict.</li>
+    </ol>
+    <figure class="shot">
+      <img src="masw-behavior.png" width="1400" height="860" loading="lazy" alt="The MASW behavior page: findings sorted by ATT&amp;CK tactic, common ones in yellow and rare ones in red, with the chosen indicators on the right.">
+      <figcaption>The behavior page. Every mark says why it's there.</figcaption>
+    </figure>
+    <ol class="diff" start="3">
+      <li><strong>Watch it run, without running it.</strong> Packed malware keeps its secrets until it starts. Simulate follows the program one instruction at a time, on a processor that exists only in software and in a system that's only pretend. You see the files it would drop, the commands it would start and the servers it would call.</li>
+    </ol>
+    <figure class="shot">
+      <img src="masw-simulation.png" width="1400" height="860" loading="lazy" alt="The MASW simulation page, listing the mutexes, files, registry keys, commands and network requests of a test program.">
+      <figcaption>The simulation page. Nothing here reached a real computer or the internet.</figcaption>
+    </figure>
+    <ol class="diff" start="4">
+      <li><strong>Pick, then write.</strong> Select the rows you like and press the button. MASW warns you about indicators that ordinary programs share, checks the result, and lets you edit it by hand. Point a YARA rule at a folder you trust and it counts the false alarms.</li>
+    </ol>
+    <figure class="shot">
+      <img src="masw-signatures.png" width="1200" height="820" loading="lazy" alt="The MASW signature window: a YARA rule, the other formats in a list, and warnings about indicators that ordinary programs share.">
+      <figcaption>The signature window. The orange box is MASW telling you to think twice.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What's a little different about it</h2>
+    <p>There are plenty of good malware tools out there, and MASW stands on a few of them, like capa and YARA-X. Here's what's a bit unusual about this one.</p>
+    <ul class="diff">
+      <li><strong>It assumes the file is out to get it.</strong> A malicious file can attack the tool that reads it. So a small gatekeeper written in Rust checks the structure first, and the real parsing happens in a locked box with no network, no access to your files, and no way to start programs.</li>
+      <li><strong>It stops instead of shrugging.</strong> If one of those protections can't be switched on, MASW won't carry on without it. A self-test tries to break out of the box for real, and the automatic tests run it on both systems.</li>
+      <li><strong>The sample never lies around.</strong> It's stored encrypted, and no runnable copy is ever written to disk. The key sits next to it, so that prevents accidents, not someone who controls your account.</li>
+      <li><strong>Every mark comes with a reason.</strong> No mystery score. It tells you why something is yellow or red, and it never calls a file clean.</li>
+      <li><strong>It does small devices too.</strong> Plenty of Linux malware is built for routers and cameras, so it reads and simulates ARM and MIPS programs, not just PC ones.</li>
+      <li><strong>It unscrambles scripts by reading them.</strong> PowerShell, batch, VBScript, JavaScript, Python and shell scripts get untangled layer by layer, and no interpreter ever sees them.</li>
+      <li><strong>It finds the family resemblance.</strong> Open an archive with several samples and purple marks show what they have in common. That's handy for writing one rule for the whole bunch.</li>
+      <li><strong>AI can help, but it doesn't get the file.</strong> An agent you already use, a local model, or one that runs inside MASW can read the results and suggest indicators. It can't make them up, because each one has to exist in the analysis, and you decide what to keep.</li>
+    </ul>
+    <figure class="shot">
+      <img src="masw-script.png" width="1400" height="860" loading="lazy" alt="The MASW script page: a PowerShell script with its scrambled parts written out and a second script found inside.">
+      <figcaption>A scrambled PowerShell script, written out, with a second one hiding inside.</figcaption>
+    </figure>
+    <p class="fine">Not a replacement for antivirus, a full sandbox, or somebody who does this for a living. It works fine next to them.</p>
+  </section>
+
+  <section>
+    <h2>What it can't do</h2>
+    <p>The repo keeps a list of these, which is worth a read before you lean on it. The big ones:</p>
+    <ul class="diff">
+      <li><strong>It can't tell you a file is safe.</strong> Finding little only means it found little. A program can notice the simulation and behave.</li>
+      <li><strong>It doesn't judge certificates.</strong> You see who signed a file and whether it was changed afterwards, but not whether the certificate is trusted or revoked.</li>
+      <li><strong>It doesn't know every file or processor.</strong> No RAR archives and no Office macros. File types other than programs and scripts get only hashes and strings.</li>
+      <li><strong>No macOS.</strong> The isolation isn't there yet, so by default it refuses to run.</li>
+    </ul>
+    <p class="fine">The full list, with the exact numbers, is under <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md#limits-you-should-know">limits you should know</a> in the guide.</p>
+  </section>
+
+  <section>
+    <h2>How MASW got here</h2>
+    <p>The first release came out on December 24, and four more followed the next day. Nobody was sleeping anyway.</p>
+
+    <figure class="map" aria-labelledby="map-caption">
+      <ol class="path">
+        <li class="done">
+          <span class="tag">0.1.0</span>
+          <span class="step">Take it apart, write the rules</span>
+          <span class="why">Windows programs, ATT&amp;CK mapping, the locked box, nine output formats, threat feed lookups, network captures and AI agents.</span>
+        </li>
+        <li class="done">
+          <span class="tag">0.2.0</span>
+          <span class="step">Colors, families and feeds</span>
+          <span class="why">Yellow and red marks with reasons, purple for what an archive's files share, public MISP feeds, and AI models inside MASW.</span>
+        </li>
+        <li class="done">
+          <span class="tag">0.3.0</span>
+          <span class="step">Simulate, and scripts</span>
+          <span class="why">Follow a Windows or .NET program without starting it, unscramble scripts, and edit signatures by hand.</span>
+        </li>
+        <li class="done">
+          <span class="tag">0.4.0</span>
+          <span class="step">Runs on Linux</span>
+          <span class="why">A ready-made Linux program, one file like the Windows one, with your files hidden from the parser there too.</span>
+        </li>
+        <li class="now">
+          <span class="tag">Today &middot; 0.5.0</span>
+          <span class="step">Reads Linux malware</span>
+          <span class="why">Linux programs get the full treatment, simulation included, for PCs, routers and cameras. Shell scripts are unscrambled too.</span>
+        </li>
+      </ol>
+      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped.</figcaption>
+    </figure>
+
+    <p>There's no written roadmap for what comes next, so we won't make one up here. The <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/CHANGELOG.md">changelog</a> has every detail of what shipped, and the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md">guide</a> explains every page and command. If you want to try it, the newest build is on the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">releases page</a>. Everything is public on <a href="https://github.com/Insomniac-VibeLabs">GitHub</a> if you want to poke around.</p>
+  </section>
+
+  <section>
+    <h2>Quick questions</h2>
+    <h3>What is MASW, in plain terms?</h3>
+    <p>It's a desktop program for looking inside files you don't trust. You drop in a program, a script, or an archive full of them, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer.</p>
+    <h3>Does it run the malware?</h3>
+    <p>No. The file is read, never started. Simulate comes closest: it follows the program one instruction at a time on a processor that exists only in software, inside a pretend Windows or Linux with no way out to your files or the internet. Scripts are only read too, and never handed to an interpreter.</p>
+    <h3>Can it tell me a file is safe?</h3>
+    <p>No, and it won't try. Finding little only means that MASW found little. Packed malware hides most of itself until it runs, and a program can notice a simulation and behave. Red marks are a reason to look closer, not a verdict.</p>
+    <h3>Which rules can it write?</h3>
+    <p>YARA, Sigma, Suricata, Snort 2.9 and 3, ClamAV, STIX 2.1, TCL and CSV. It warns about indicators that ordinary programs share, and it can test a YARA rule on a folder of files you trust. Test every rule before you deploy it.</p>
+    <h3>Does it send my files anywhere?</h3>
+    <p>It never uploads a file. Threat feeds are downloaded and compared on your own computer, and online services are only asked about a hash when you press the button. Asking them about a domain or an address needs a second yes. The exception to keep in mind is AI: if you share a file's results with a cloud agent, whatever it reads goes to its provider. That's off until you turn it on, file by file.</p>
+    <h3>What does it run on?</h3>
+    <p>64-bit Windows and Linux PCs, as one file with nothing to install. The Linux build is made for Ubuntu 22.04, Debian 12, Fedora, openSUSE or newer, and needs a kernel with Landlock (5.13 or later). It isn't code-signed, so Windows may grumble the first time. There's no macOS version, because the isolation isn't there yet.</p>
+  </section>
+
+  <section>
+    <h2>Disclaimer</h2>
+    <p class="fine">Everything here, including the code, documentation, and this page, is provided "as is," without warranty of any kind, express or implied, including fitness for a particular purpose, accuracy, or non-infringement. <span class="org">Insomniac-VibeLabs</span> accepts no liability for any damages, losses, or other consequences arising from use of, or reliance on, any of it.</p>
+    <p class="fine">This is a hobby project, and a young one. It hasn't had independent review, so don't count on it to protect anything that matters, and handle suspicious files with care whatever tool you use. See the repository for its license terms.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./">Back to all projects</a></p>
+    <p>&copy; 2026 <span class="org">Insomniac-VibeLabs</span>. All rights reserved.</p>
+    <p>Made late, probably while it was dark out.</p>
+  </div>
+</footer>
+
+</body>
+</html>

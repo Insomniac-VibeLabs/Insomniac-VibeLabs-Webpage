@@ -3,6 +3,17 @@
 Changes to the Insomniac-VibeLabs website, newest first. Entries before
 2026-10-09 are in the commit history only.
 
+## 2026-12-26
+
+Added MASW (Malware Analyzer and Signature Writer), as of its 0.5.0 release.
+
+- New page `masw.html`, with the MASW logo (`masw-logo.svg`) and the four
+  screenshots from its README, a share image (`og-masw.png`), and an entry in
+  `sitemap.xml`. New `.emblem` style in `style.css` for the logo.
+- Homepage: a MASW card and page link before enerchain, and MASW in the
+  intro and page data. `og-home.png` has a third idea bubble.
+- Homepage: removed two stray backslashes from the `two-key` card.
+
 ## 2026-10-28
 
 Brought the pages up to date with Two-Key 0.8.0.

@@ -126,6 +126,7 @@
   .subhead .mark { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1.25rem; display: block;
     box-shadow: 0 0 0 1px var(--line), 0 0 40px 4px rgba(209, 188, 161, .12); }
   .subhead h1 { margin-bottom: .75rem; }
+  .subhead .emblem { display: block; width: 200px; height: 200px; margin: 1.75rem auto 0; }
   .repos .more { display: inline-block; margin-top: .85rem; font-weight: 500; }
   .pages { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
   .pages li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.15rem 1.25rem; }
