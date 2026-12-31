@@ -90,7 +90,7 @@
           "name": "What does it work with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Any agent that can hand over its proposed action as data: Grok, ChatGPT, Claude, Gemini, or a local Ollama model. Judges can be xAI/Grok, OpenAI, Anthropic, Gemini, or Ollama too. It's Python 3.10 to 3.14 with one required dependency, and it's on PyPI now (0.8.0), so a plain pip install does it. There's an MCP proxy too, for putting it in front of an existing tool server."
+            "text": "Any agent that can hand over its proposed action as data: Grok, ChatGPT, Claude, Gemini, or a local Ollama model. Judges can be xAI/Grok, OpenAI, Anthropic, Gemini, or Ollama too. It's Python 3.10 to 3.14 with one required dependency, and it's on PyPI now (0.9.1), so a plain pip install does it. There's an MCP proxy too, for putting it in front of an existing tool server."
           }
         }
       ]
@@ -133,27 +133,34 @@
       <li><strong>The other key is the judges,</strong> and a judge can't be the agent in a different hat. At start-up it compares models, credentials, endpoints, and accounts. It refuses to run if a judge holds the agent's credential, and it grumbles on stderr about the lookalikes. The proxy also won't start if the agent is running as Two-Key's own account, or as an account that could change Two-Key's files. One judge is enough to start, and a stricter profile asks for judges from two different makers.</li>
       <li><strong>Silence counts as no.</strong> A judge that's missing, confused, or too slow is not a yes, and a fault in the rules check is a deny.</li>
       <li><strong>The door key is picky.</strong> It's only minted in one place, works once, expires fast, and fits only the exact action that was approved. The part that runs the tool can check it but can't make one. (It lives in the same process, so that's a rule of the API, not a locked vault.)</li>
-      <li><strong>Both checks answer.</strong> On a well-formed call, even when the rules say no, the judges still weigh in, so the log tells the whole story. That log is encrypted and hash-chained too.</li>
+      <li><strong>Both checks answer.</strong> As long as the call can be read, even when the rules say no, the judges still weigh in, so the log tells the whole story. That log is encrypted and hash-chained too.</li>
       <li><strong>Facts come from your systems, not the agent.</strong> A rule like "this invoice matches its purchase order" can use a value your own code looks up, and it gets looked up again right before the tool runs.</li>
       <li><strong>It sits in front of an MCP server.</strong> A proxy shows the agent only the tools you signed and runs every call through both keys. It can draft the tool specs from the server's own schemas, and you review and sign them.</li>
       <li><strong>It borrows scanners instead of faking one.</strong> If you already run an antivirus or DLP product, Two-Key can call it before the keys decide. It doesn't scan anything itself.</li>
       <li><strong>It can tell your SIEM.</strong> Each decision can be copied to syslog or an HTTPS webhook as it's written, with reason codes and digests but never the arguments. If the collector is down, decisions carry on.</li>
-      <li><strong>Judges remember.</strong> Each judge gets a short summary of recent decisions from the ledger, so a repeated bill or a pile of denied attempts looks odd instead of normal. It only holds codes, counts and amounts, never text an attacker wrote. Each judge's vote is also recorded, minus its reasoning text.</li>
+      <li><strong>Judges remember.</strong> Each judge gets a short summary of recent decisions from the ledger, so a repeated bill or a pile of denied attempts looks odd instead of normal. It only holds codes, counts, amounts, and names you already signed or set up, never text an attacker wrote. Each judge's vote is also recorded, minus its reasoning text.</li>
+      <li><strong>The tool can check too.</strong> Normally, anything that finds a way around the proxy gets around Two-Key. With the optional tool check, the tool itself asks for proof that the call came through both keys, refuses if there isn't any, and signs a receipt.</li>
+      <li><strong>It can tell your agents apart.</strong> A signed roster ties each agent to the account it runs as and lists which tools it may use. The agent can't add itself.</li>
+      <li><strong>Signatures come in pairs.</strong> Each one is an Ed25519 signature plus an ML-DSA-65 one, and both have to check out. The second is there for the day a quantum computer breaks the first.</li>
     </ul>
     <p class="fine">Not a replacement for a content filter, a DLP product, or user login. It works fine next to them.</p>
   </section>
 
 
   <section>
-    <h2>Two little windows</h2>
-    <p>Not everyone wants to read a ledger in a terminal or hand-edit YAML at midnight, so 0.8.0 adds two small desktop windows. Both are optional and both run on your own machine.</p>
+    <h2>Three little windows</h2>
+    <p>Not everyone wants to read a ledger in a terminal or hand-edit YAML at midnight, so there are three small desktop windows. They're all optional and they all run on your own machine.</p>
     <figure class="shot">
       <img src="two-key-ledger-view.png" width="1400" height="760" alt="The Two-Key ledger viewer showing six decision entries filtered from a verified ledger, with one denied entry selected and its details below.">
       <figcaption><code>two-key ledger-view</code> is a read-only look at the audit ledger. It checks the hash chain when it opens, and you can filter, search, and pick which columns to see.</figcaption>
     </figure>
     <figure class="shot">
-      <img src="two-key-constitution-editor.png" width="1200" height="900" alt="The Two-Key constitution editor on the Tools tab, listing two tools and the argument mappings for pay_vendor.">
-      <figcaption><code>two-key constitution-editor</code> edits the judges' text, tools and rules, lets you try a call, and signs the result the same way <code>sign-constitution</code> does.</figcaption>
+      <img src="two-key-constitution-editor.png" width="1200" height="860" alt="The Two-Key constitution editor on the Tools tab, listing two tools and the argument mappings for pay_vendor.">
+      <figcaption><code>two-key constitution-editor</code> edits the judges' text, tools, rules and agents, lets you try a call, and signs the result the same way <code>sign-constitution</code> does.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="two-key-setup-window.png" width="1100" height="820" alt="The Two-Key setup window on the Judges tab, listing two local judges, with the details of the second one below.">
+      <figcaption><code>two-key setup --window</code> asks the same questions as the terminal set-up, one tab at a time, and won't go ahead until nothing's in the way.</figcaption>
     </figure>
   </section>
 
@@ -189,31 +196,36 @@
           <span class="step">Easier set-up</span>
           <span class="why">A two-key setup command, one-setting-at-a-time changes with an undo, and a principal key you can lock with a passphrase.</span>
         </li>
-        <li class="now">
-          <span class="tag">Today &middot; 0.8.0</span>
+        <li class="done">
+          <span class="tag">0.8.0</span>
           <span class="step">Judges see history, and two little windows</span>
           <span class="why">Judges get a summary of recent decisions, so a repeated bill or a burst of denials stands out. Each judge&rsquo;s vote is recorded. One proxy per agent. A ledger viewer and a constitution editor, both small windows.</span>
         </li>
-        <li>
-          <span class="tag">Next &middot; 0.9.0</span>
-          <span class="step">The last beta</span>
-          <span class="why">An optional check on the tool side, a live run with the agent on another machine, a quickstart, and file formats frozen for 1.0.</span>
+        <li class="done">
+          <span class="tag">0.9.0</span>
+          <span class="step">Tool check, agent roster, quantum-resistant signatures</span>
+          <span class="why">Tools can check their own calls, each agent is tied to its account, and signatures are doubled up. Also rules for which folders a tool may touch, a set-up window, and a ten-minute quickstart.</span>
+        </li>
+        <li class="now">
+          <span class="tag">Today &middot; 0.9.1</span>
+          <span class="step">A ledger that packs itself up</span>
+          <span class="why">As the ledger grows, older entries get sealed into encrypted archives on the same chain, and nothing is deleted. Plus a TypeScript helper for the tool check, and fixes from the 0.9.0 review.</span>
         </li>
         <li>
-          <span class="tag">1.0.0</span>
-          <span class="step">Public review, then the first stable release</span>
-          <span class="why">A community review of 0.9.0, then 1.0. Community-reviewed, not audited.</span>
+          <span class="tag">Next &middot; 1.0.0</span>
+          <span class="step">The first stable release</span>
+          <span class="why">First a live run with the agent on another machine, a public community review, and a written list of what 1.0 keeps stable. Community-reviewed, not audited.</span>
         </li>
         <li>
           <span class="tag">After 1.0</span>
           <span class="step">The grown-up stuff, not scheduled</span>
-          <span class="why">Certificates and recovery, quantum-resistant signatures, FIPS mode, a fuller local screen for configuring things, an optional reputation halt, and more field types.</span>
+          <span class="why">Certificates and recovery, FIPS mode, a fuller local screen for configuring things, an optional reputation halt, and more field types.</span>
         </li>
       </ol>
       <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped, and everything below it is still ahead.</figcaption>
     </figure>
 
-    <p>The MCP proxy, the scanner hooks, the ledger export, the set-up commands and now the judge history have all shipped, and the package is on PyPI. Next is 0.9.0, the last beta, then a public review before 1.0. Before that review there's one more thing to test properly: an agent connecting from another machine. Today the proxy only talks over stdio, so that goes through SSH, and it's only been checked in one container. The bigger identity and crypto items wait until after 1.0.</p>
+    <p>The MCP proxy, the scanner hooks, the ledger export, the set-up commands, the judge history and now the tool check have all shipped, and the package is on PyPI. Next is 1.0, after a public review. There's one more thing to test properly before then: an agent connecting from another machine. Today the proxy only talks over stdio, so that goes through SSH, and it's only been checked in one container. Certificates and FIPS mode wait until after 1.0.</p>
     <p>Still pre-1.0 and still no independent audit, just maintainer review, live testing with real LLM judges and agents, and automated scanners. The full plan, nitty-gritty included, is in the <a href="https://github.com/Insomniac-VibeLabs/two-key/blob/main/ROADMAP.md">roadmap</a> in the repo. Everything is public on <a href="https://github.com/Insomniac-VibeLabs">GitHub</a> if you want to poke around.</p>
   </section>
 
@@ -225,7 +237,7 @@
     <h3>How is this different from a prompt-injection filter or a guardrails library?</h3>
     <p>Filters look at the text and ask whether it seems bad. Two-Key asks a different question: is this action allowed, whatever the text says? It checks the real arguments against hard rules, has independent judges weigh in, and only then hands over a single-use token. The two ideas get along fine, and you can run a filter in front of it.</p>
     <h3>What does it work with?</h3>
-    <p>Any agent that can hand over its proposed action as data: Grok, ChatGPT, Claude, Gemini, or a local Ollama model. Judges can be xAI/Grok, OpenAI, Anthropic, Gemini, or Ollama too. It's Python 3.10 to 3.14 with one required dependency, and it's on PyPI now (0.8.0), so a plain pip install does it. There's an MCP proxy too, for putting it in front of an existing tool server.</p>
+    <p>Any agent that can hand over its proposed action as data: Grok, ChatGPT, Claude, Gemini, or a local Ollama model. Judges can be xAI/Grok, OpenAI, Anthropic, Gemini, or Ollama too. It's Python 3.10 to 3.14 with one required dependency, and it's on PyPI now (0.9.1), so a plain pip install does it. There's an MCP proxy too, for putting it in front of an existing tool server.</p>
   </section>
 
 
