@@ -15,6 +15,17 @@ Changes to the Insomniac-VibeLabs website, newest first. Entries before
   override. The map adds 0.6.0 to 0.8.0, and documents, emails, investigations
   and own YARA rules as in the repo but not released. New screenshots from the
   README, with `masw-document.png` added.
+- Two-Key page and homepage card: checked against the Two-Key repo and brought
+  up to date with 0.9.1 (it was 0.8.0). Adds the tool check, the agent roster,
+  the paired signatures and the set-up window (`two-key-setup-window.png`), a
+  newer constitution editor screenshot, and a roadmap with 1.0.0 as next. Says
+  what the judge history holds, and that the judges skip a call that can't be
+  read.
+- Homepage: fixed the "AI safety" topic link, which was misspelled.
+- Enerchain page: checked against the enerchain repo. The tamper record is
+  signed after the key wipe, not before. The signing chip has three commands,
+  not two. Swapping a wiped meter still needs certifier approval. A revocation
+  names the last record that counts, and a bigger quorum can skip the 30 days.
 
 ## 2026-12-26
 

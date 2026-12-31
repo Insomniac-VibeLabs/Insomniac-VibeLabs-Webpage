@@ -90,14 +90,14 @@
       <li>
         <a class="name" href="https://github.com/Insomniac-VibeLabs/two-key" title="two-key on GitHub: authorization for AI agents">two-key</a>
         <p class="hook">Most agent guardrails ask an AI to police an AI. This one makes the AI's say-so not enough on its own.</p>
-        <p>A small, open source take on AI agent security and authorization: two independent keys have to turn before an agent can act. One key is a policy engine with hard rules, the other is one or more LLM judges, and a single-use capability token only gets minted when both say yes. Every call lands in an encrypted audit ledger, and anything that goes wrong counts as a no. An MCP proxy puts the whole thing in front of an existing tool server, it can call the antivirus or DLP scanner you already run, and it can copy every decision to your SIEM. Judges see a summary of recent decisions, and two small windows let you browse the ledger and edit the constitution. It's on PyPI now (0.8.0). Think of it as a guardrail that sits between an agent and its tools, handy against prompt injection and agents that get a little too creative. It started life as two-key-concept and has moved into this repo, history and all. It's a beta, Apache-2.0, maintainer-reviewed but not independently audited, and it doesn't scan payloads itself.</p>
+        <p>A small, open source take on AI agent security and authorization: two independent keys have to turn before an agent can act. One key is a policy engine with hard rules, the other is one or more LLM judges, and a single-use capability token only gets minted when both say yes. Every call lands in an encrypted audit ledger, and anything that goes wrong counts as a no. An MCP proxy puts the whole thing in front of an existing tool server, it can call the antivirus or DLP scanner you already run, and it can copy every decision to your SIEM. Judges see a summary of recent decisions, tools can check for themselves that a call came through both keys, and small windows let you set it up, browse the ledger and edit the constitution. It's on PyPI now (0.9.1). Think of it as a guardrail that sits between an agent and its tools, handy against prompt injection and agents that get a little too creative. It started life as two-key-concept and has moved into this repo, history and all. It's a beta, Apache-2.0, maintainer-reviewed but not independently audited, and it doesn't scan payloads itself.</p>
         <p class="topics" aria-label="Topics">
           <a href="https://github.com/topics/agent-authorization">agent authorization</a>
           <a href="https://github.com/topics/agent-security">agent security</a>
           <a href="https://github.com/topics/agentic-ai">agentic AI</a>
           <a href="https://github.com/topics/ai-agents">AI agents</a>
           <a href="https://github.com/topics/ai-governance">AI governance</a>
-          <a href="https://github.com/topics/ai-saftey">AI safety</a>
+          <a href="https://github.com/topics/ai-safety">AI safety</a>
           <a href="https://github.com/topics/ai-security">AI security</a>
           <a href="https://github.com/topics/audit-log">audit log</a>
           <a href="https://github.com/topics/authorization">authorization</a>
