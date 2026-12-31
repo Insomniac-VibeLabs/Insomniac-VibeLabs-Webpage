@@ -7,6 +7,8 @@ Changes to the Insomniac-VibeLabs website, newest first. Entries before
 
 - All pages: a "Contact us" section in the footer with the
   insomniacvibelabs@gmail.com address. New `footer h2` style in `style.css`.
+- MASW page and homepage card: the header spells out the name, "MASW (Malware
+  Analyzer and Signature Writer)". New `.full` style in `style.css`.
 
 ## 2026-12-26
 
