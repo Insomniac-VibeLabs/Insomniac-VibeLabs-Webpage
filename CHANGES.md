@@ -3,6 +3,11 @@
 Changes to the Insomniac-VibeLabs website, newest first. Entries before
 2026-10-09 are in the commit history only.
 
+## 2026-12-31
+
+- All pages: a "Contact us" section in the footer with the
+  insomniacvibelabs@gmail.com address. New `footer h2` style in `style.css`.
+
 ## 2026-12-26
 
 Added MASW (Malware Analyzer and Signature Writer), as of its 0.5.0 release.
