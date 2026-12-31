@@ -77,7 +77,7 @@
           "name": "What is MASW, in plain terms?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's a desktop program for looking inside files you don't trust. You drop in a program, a script, or an archive full of them, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer."
+            "text": "It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer."
           }
         },
         {
@@ -101,7 +101,7 @@
           "name": "Which rules can it write?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "YARA, Sigma, Suricata, Snort 2.9 and 3, ClamAV, STIX 2.1, TCL and CSV. It warns about indicators that ordinary programs share, and it can test a YARA rule on a folder of files you trust. Test every rule before you deploy it."
+            "text": "YARA, Sigma, Suricata, Snort 2.9 and 3, ClamAV, STIX 2.1, TCL and CSV. It warns you when a rule is likely to cause false alarms, and it can test a YARA rule on a folder of files you trust. Test every rule before you deploy it."
           }
         },
         {
@@ -109,7 +109,7 @@
           "name": "Does it send my files anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It never uploads a file. Threat feeds are downloaded and compared on your own computer, and online services are only asked about a hash when you press the button. Asking them about a domain or an address needs a second yes. The exception to keep in mind is AI: if you share a file's results with a cloud agent, whatever it reads goes to its provider. That's off until you turn it on, file by file."
+            "text": "It never uploads a file. When you press Check feeds, it downloads public threat feeds, compares them on your own computer, and asks one public service (CIRCL hashlookup) about the file's hash, which is its fingerprint. Other services are only asked when you say so, and asking about a domain or an address needs a second yes. At start it also checks whether there's a newer MITRE ATT&CK, which says nothing about your files and can be switched off. The exception to keep in mind is AI: if you share a file's results with a cloud agent or a model on a server, whatever it reads goes there. That's off until you allow it, file by file."
           }
         },
         {
@@ -151,15 +151,15 @@
       <img src="og-masw.png" width="1280" height="720" alt="Diagram of an odd file going into MASW, shown as a skull with a crosshair for an eye inside a dotted box, and a checked list of rules coming out the other side.">
       <figcaption>Odd file in, rules out. Nothing gets double-clicked along the way.</figcaption>
     </figure>
-    <p>Fair warning up front: it's young and it changes quickly. The simulation of Linux programs, for one, has only met harmless programs so far, not real malware. Test every signature before you deploy it.</p>
+    <p>Fair warning up front: it's young and it changes quickly. The simulation of Linux programs, for one, has only met harmless programs so far, not real malware. Test every signature before you deploy it. This page describes 0.8.0, the version you can download today, and says so where something is newer than that.</p>
   </section>
 
   <section>
     <h2>From weird file to working rule</h2>
     <p>Here's roughly how a night with it goes. The screenshots all show MASW's own harmless test files.</p>
     <ol class="diff">
-      <li><strong>Drop it in.</strong> A Windows or Linux program, a script, or an archive full of them. Password-protected archives are fine, since that's how samples usually travel.</li>
-      <li><strong>See what's marked.</strong> Behavior is mapped to MITRE ATT&amp;CK. Yellow means you could build a signature on it. Red means ordinary programs rarely do this, or it's on a malware or phishing feed. Red is a reason to look closer, not a verdict.</li>
+      <li><strong>Drop it in.</strong> A Windows or Linux program, a script, a Windows installer, or an archive full of files. Archives and installers open as a list, and you tick what you want looked at. Password-protected archives are fine, since that's how samples usually travel.</li>
+      <li><strong>See what's marked.</strong> The first results show up right away, and a deeper look through the code carries on in the background. Behavior is mapped to MITRE ATT&amp;CK, a public catalog of the tricks attackers use. Yellow means you could build a signature on it. Red means ordinary programs rarely do this, or it's on a malware or phishing feed, or on a list you added. Red is a reason to look closer, not a verdict.</li>
     </ol>
     <figure class="shot">
       <img src="masw-behavior.png" width="1400" height="860" loading="lazy" alt="The MASW behavior page: findings sorted by ATT&amp;CK tactic, common ones in yellow and rare ones in red, with the chosen indicators on the right.">
@@ -173,10 +173,10 @@
       <figcaption>The simulation page. Nothing here reached a real computer or the internet.</figcaption>
     </figure>
     <ol class="diff" start="4">
-      <li><strong>Pick, then write.</strong> Select the rows you like and press the button. MASW warns you about indicators that ordinary programs share, checks the result, and lets you edit it by hand. Point a YARA rule at a folder you trust and it counts the false alarms.</li>
+      <li><strong>Pick, then write.</strong> Select the rows you like and press the button. You can say which clues a file must have together and which are enough on their own. MASW warns you when your picks are likely to cause false alarms, checks the result, and lets you edit it by hand. Point a YARA rule at a folder you trust and it counts the false alarms.</li>
     </ol>
     <figure class="shot">
-      <img src="masw-signatures.png" width="1200" height="820" loading="lazy" alt="The MASW signature window: a YARA rule, the other formats in a list, and warnings about indicators that ordinary programs share.">
+      <img src="masw-signatures.png" width="1200" height="820" loading="lazy" alt="The MASW signature window: a YARA rule, the other formats in a list, a line that says which files the rule matches, and a warning about a registry key that ordinary installers also use.">
       <figcaption>The signature window. The orange box is MASW telling you to think twice.</figcaption>
     </figure>
   </section>
@@ -186,13 +186,13 @@
     <p>There are plenty of good malware tools out there, and MASW stands on a few of them, like capa and YARA-X. Here's what's a bit unusual about this one.</p>
     <ul class="diff">
       <li><strong>It assumes the file is out to get it.</strong> A malicious file can attack the tool that reads it. So a small gatekeeper written in Rust checks the structure first, and the real parsing happens in a locked box with no network, no access to your files, and no way to start programs.</li>
-      <li><strong>It stops instead of shrugging.</strong> If one of those protections can't be switched on, MASW won't carry on without it. A self-test tries to break out of the box for real, and the automatic tests run it on both systems.</li>
-      <li><strong>The sample never lies around.</strong> It's stored encrypted, and no runnable copy is ever written to disk. The key sits next to it, so that prevents accidents, not someone who controls your account.</li>
+      <li><strong>It stops instead of shrugging.</strong> If one of those protections can't be switched on, MASW won't carry on without it, unless you go out of your way to override that. A self-test tries to break out of the box for real, and the automatic tests run it on both systems.</li>
+      <li><strong>The sample never lies around.</strong> It's stored encrypted, and no runnable copy is ever written to disk. It stays there until you delete it, or MASW can clear out what you opened when it closes. The key sits next to it, so that prevents accidents, not someone who controls your account.</li>
       <li><strong>Every mark comes with a reason.</strong> No mystery score. It tells you why something is yellow or red, and it never calls a file clean.</li>
       <li><strong>It does small devices too.</strong> Plenty of Linux malware is built for routers and cameras, so it reads and simulates ARM and MIPS programs, not just PC ones.</li>
       <li><strong>It unscrambles scripts by reading them.</strong> PowerShell, batch, VBScript, JavaScript, Python and shell scripts get untangled layer by layer, and no interpreter ever sees them.</li>
-      <li><strong>It finds the family resemblance.</strong> Open an archive with several samples and purple marks show what they have in common. That's handy for writing one rule for the whole bunch.</li>
-      <li><strong>AI can help, but it doesn't get the file.</strong> An agent you already use, a local model, or one that runs inside MASW can read the results and suggest indicators. It can't make them up, because each one has to exist in the analysis, and you decide what to keep.</li>
+      <li><strong>It finds the family resemblance.</strong> Tick several files in an archive and purple marks show what they have in common. That's handy for writing one rule for the whole bunch.</li>
+      <li><strong>AI can help, but it doesn't get the file.</strong> An agent you already use, a model on your own computer or a server, or one that runs inside MASW can read the results and suggest indicators. It can't make them up, because each one has to exist in the analysis, and you decide what to keep.</li>
     </ul>
     <figure class="shot">
       <img src="masw-script.png" width="1400" height="860" loading="lazy" alt="The MASW script page: a PowerShell script with its scrambled parts written out and a second script found inside.">
@@ -207,7 +207,7 @@
     <ul class="diff">
       <li><strong>It can't tell you a file is safe.</strong> Finding little only means it found little. A program can notice the simulation and behave.</li>
       <li><strong>It doesn't judge certificates.</strong> You see who signed a file and whether it was changed afterwards, but not whether the certificate is trusted or revoked.</li>
-      <li><strong>It doesn't know every file or processor.</strong> No RAR archives and no Office macros. File types other than programs and scripts get only hashes and strings.</li>
+      <li><strong>It doesn't know every file or processor.</strong> RAR archives don't open. In 0.8.0, Office documents, PDFs and emails get only the basics, macros not included, though that's about to change (see below). Most other file types get only hashes and strings.</li>
       <li><strong>No macOS.</strong> The isolation isn't there yet, so by default it refuses to run.</li>
     </ul>
     <p class="fine">The full list, with the exact numbers, is under <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md#limits-you-should-know">limits you should know</a> in the guide.</p>
@@ -215,7 +215,7 @@
 
   <section>
     <h2>How MASW got here</h2>
-    <p>The first release came out on December 24, and four more followed the next day. Nobody was sleeping anyway.</p>
+    <p>The first release came out on December 24, 2026, and four more followed the next day. By December 30 there were nine. Nobody was sleeping anyway.</p>
 
     <figure class="map" aria-labelledby="map-caption">
       <ol class="path">
@@ -239,30 +239,55 @@
           <span class="step">Runs on Linux</span>
           <span class="why">A ready-made Linux program, one file like the Windows one, with your files hidden from the parser there too.</span>
         </li>
-        <li class="now">
-          <span class="tag">Today &middot; 0.5.0</span>
+        <li class="done">
+          <span class="tag">0.5.0</span>
           <span class="step">Reads Linux malware</span>
           <span class="why">Linux programs get the full treatment, simulation included, for PCs, routers and cameras. Shell scripts are unscrambled too.</span>
         </li>
+        <li class="done">
+          <span class="tag">0.6.0 and 0.6.1</span>
+          <span class="step">Opens installers</span>
+          <span class="why">Windows installers (MSI) open like archives, and you tick which files you want looked at, one or thousands.</span>
+        </li>
+        <li class="done">
+          <span class="tag">0.7.0</span>
+          <span class="step">Simulates further, cries wolf less</span>
+          <span class="why">The simulation follows Go programs and background tasks on Windows. Feed matches that mean nothing by themselves are set aside.</span>
+        </li>
+        <li class="now">
+          <span class="tag">Today &middot; 0.8.0</span>
+          <span class="step">Faster, and tidier rules</span>
+          <span class="why">The deep analysis starts by itself and usually takes seconds. You decide which clues a rule needs together, and you can update MITRE ATT&amp;CK with a button.</span>
+        </li>
+        <li>
+          <span class="tag">In the repo &middot; not released yet</span>
+          <span class="step">Documents, emails, and picking up where you left off</span>
+          <span class="why">Reads Office files, PDFs and emails, macros and all, without opening them. Saves your work as investigations. Checks every file you open against your own YARA rules.</span>
+        </li>
       </ol>
-      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped.</figcaption>
+      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped, and the one below it is written but not in a release yet.</figcaption>
     </figure>
 
-    <p>There's no written roadmap for what comes next, so we won't make one up here. The <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/CHANGELOG.md">changelog</a> has every detail of what shipped, and the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md">guide</a> explains every page and command. If you want to try it, the newest build is on the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">releases page</a>. Everything is public on <a href="https://github.com/Insomniac-VibeLabs">GitHub</a> if you want to poke around.</p>
+    <p>That last one is worth a peek, since plenty of trouble starts with an invoice that isn't one. MASW pulls the macros and scripts out of a document, unscrambles them, lists every link, and hands you the attachments as files of their own. It never opens the thing with Office, a PDF reader or a mail program.</p>
+    <figure class="shot">
+      <img src="masw-document.png" width="1400" height="860" loading="lazy" alt="The MASW document page: a macro from a Word document with its split command put together, and the line that starts it marked in red.">
+      <figcaption>A Word macro, unscrambled. In the repo now, but not in 0.8.0.</figcaption>
+    </figure>
+    <p>Past that there's no written roadmap, so we won't make one up here. The <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/CHANGELOG.md">changelog</a> has every detail of what shipped, and the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md">guide</a> explains every page and command. If you want to try it, the newest build is on the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">releases page</a>. Everything is public on <a href="https://github.com/Insomniac-VibeLabs">GitHub</a> if you want to poke around.</p>
   </section>
 
   <section>
     <h2>Quick questions</h2>
     <h3>What is MASW, in plain terms?</h3>
-    <p>It's a desktop program for looking inside files you don't trust. You drop in a program, a script, or an archive full of them, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer.</p>
+    <p>It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer.</p>
     <h3>Does it run the malware?</h3>
     <p>No. The file is read, never started. Simulate comes closest: it follows the program one instruction at a time on a processor that exists only in software, inside a pretend Windows or Linux with no way out to your files or the internet. Scripts are only read too, and never handed to an interpreter.</p>
     <h3>Can it tell me a file is safe?</h3>
     <p>No, and it won't try. Finding little only means that MASW found little. Packed malware hides most of itself until it runs, and a program can notice a simulation and behave. Red marks are a reason to look closer, not a verdict.</p>
     <h3>Which rules can it write?</h3>
-    <p>YARA, Sigma, Suricata, Snort 2.9 and 3, ClamAV, STIX 2.1, TCL and CSV. It warns about indicators that ordinary programs share, and it can test a YARA rule on a folder of files you trust. Test every rule before you deploy it.</p>
+    <p>YARA, Sigma, Suricata, Snort 2.9 and 3, ClamAV, STIX 2.1, TCL and CSV. It warns you when a rule is likely to cause false alarms, and it can test a YARA rule on a folder of files you trust. Test every rule before you deploy it.</p>
     <h3>Does it send my files anywhere?</h3>
-    <p>It never uploads a file. Threat feeds are downloaded and compared on your own computer, and online services are only asked about a hash when you press the button. Asking them about a domain or an address needs a second yes. The exception to keep in mind is AI: if you share a file's results with a cloud agent, whatever it reads goes to its provider. That's off until you turn it on, file by file.</p>
+    <p>It never uploads a file. When you press Check feeds, it downloads public threat feeds, compares them on your own computer, and asks one public service (CIRCL hashlookup) about the file's hash, which is its fingerprint. Other services are only asked when you say so, and asking about a domain or an address needs a second yes. At start it also checks whether there's a newer MITRE ATT&amp;CK, which says nothing about your files and can be switched off. The exception to keep in mind is AI: if you share a file's results with a cloud agent or a model on a server, whatever it reads goes there. That's off until you allow it, file by file.</p>
     <h3>What does it run on?</h3>
     <p>64-bit Windows and Linux PCs, as one file with nothing to install. The Linux build is made for Ubuntu 22.04, Debian 12, Fedora, openSUSE or newer, and needs a kernel with Landlock (5.13 or later). It isn't code-signed, so Windows may grumble the first time. There's no macOS version, because the isolation isn't there yet.</p>
   </section>

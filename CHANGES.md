@@ -9,6 +9,12 @@ Changes to the Insomniac-VibeLabs website, newest first. Entries before
   insomniacvibelabs@gmail.com address. New `footer h2` style in `style.css`.
 - MASW page and homepage card: the header spells out the name, "MASW (Malware
   Analyzer and Signature Writer)". New `.full` style in `style.css`.
+- MASW page and homepage card: checked against the MASW repo and brought up to
+  date with 0.8.0 (it was 0.5.0). Covers installers, the background deep
+  analysis, combining indicators, what goes online and when, and the sandbox
+  override. The map adds 0.6.0 to 0.8.0, and documents, emails, investigations
+  and own YARA rules as in the repo but not released. New screenshots from the
+  README, with `masw-document.png` added.
 
 ## 2026-12-26
 
