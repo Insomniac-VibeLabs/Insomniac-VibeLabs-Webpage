@@ -3,6 +3,13 @@
 Changes to the Insomniac-VibeLabs website, newest first. Entries before
 2026-10-09 are in the commit history only.
 
+## 2027-01-01
+
+- Homepage: "Who we are" now says that "we" is one person plus AI agents
+  (Claude, Gemini and Grok so far).
+- All pages: the last footer line says the same, so "we" and "us" make sense
+  on a page opened directly.
+
 ## 2026-12-31
 
 - All pages: a "Contact us" section in the footer with the
