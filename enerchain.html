@@ -178,7 +178,7 @@
       <figcaption>The whole idea on one napkin. Power flows left to right, and signed records drop down to the ledger.</figcaption>
     </figure>
     <ol class="diff">
-      <li><strong>Two meters watch the wire.</strong> One sits at the array's terminals and counts what the panels made. The other sits at the grid connection and counts what went out and what came in.</li>
+      <li><strong>Two meters watch the wire.</strong> One sits at the array's terminals and counts what the panels made. The other sits at the grid connection and counts what went out and what came in. Each one can count energy in both directions.</li>
       <li><strong>A chip does the adding, not a program.</strong> Each meter ticks once per watt-hour, and a small dedicated chip keeps the running totals in fixed logic. There's no port for anything outside the seal to write a number in, and the totals are meant to survive a power cut.</li>
       <li><strong>Every net kilowatt-hour, a token.</strong> Each time exports climb another 1,000 watt-hours past their previous high, net of imports, the chip mints one token and builds a short record of its running totals.</li>
       <li><strong>A second chip signs it.</strong> A separate secure chip keeps the key inside and knows three commands: sign the record the counting chip hands over, erase the key, and, only after that, sign one last tamper record. The radio only forwards what's already signed.</li>

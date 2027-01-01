@@ -5,6 +5,14 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Homepage: on a wide screen the projects sit three across, and the intro,
+  disclaimer and footer use the full width. Phones still get one column. The
+  new styles in `style.css` only apply to `body.home`.
+- Homepage: shorter project summaries, with "More about" above the topic tags.
+  All the tags stay.
+- Project pages: added the few details that were only on the homepage. Two-Key
+  names its license and the capability token, MASW names its license and says
+  what the rules are for, and enerchain says the meters count both ways.
 - Every pull request is now checked for broken links and invalid HTML
   (`.github/workflows/check.yml`).
 - Homepage: removed the "energy trading" topic link. GitHub's page for it gives

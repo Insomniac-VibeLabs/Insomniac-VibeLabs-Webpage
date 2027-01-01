@@ -118,7 +118,7 @@
 
   <section>
     <h2>The short version</h2>
-    <p>Two-Key is a small, open source take on AI agent security. An agent never holds the keys. It proposes an action, and two independent checks, a policy engine with hard rules and one or more LLM judges, both have to say yes before a single-use token lets the action happen. It's built for agents that use tools, so think payments, emails, or changes to a record, and it can sit in front of an existing MCP tool server. The code lives in <a href="https://github.com/Insomniac-VibeLabs/two-key">two-key</a> on GitHub. It grew out of the older two-key-concept repo, which is archived now, and its history came along.</p>
+    <p>Two-Key is a small, open source take on AI agent security and authorization. An agent never holds the keys. It proposes an action, and two independent checks, a policy engine with hard rules and one or more LLM judges, both have to say yes before a single-use capability token lets the action happen. It's built for agents that use tools, so think payments, emails, or changes to a record, and it can sit in front of an existing MCP tool server. The code lives in <a href="https://github.com/Insomniac-VibeLabs/two-key">two-key</a> on GitHub, under the Apache-2.0 license. It grew out of the older two-key-concept repo, which is archived now, and its history came along.</p>
     <figure class="shot">
       <img src="og-two-key.png" width="1280" height="720" alt="Diagram of an AI agent sending a proposed action to two separate checks, one labeled rules and one labeled judges. Both lead to a single check mark, and only then to the tool.">
       <figcaption>The agent asks. Two separate checks answer. The tool only runs if both said yes.</figcaption>
