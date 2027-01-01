@@ -5,6 +5,8 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Pull requests are checked for leaked passwords and keys, in every commit behind
+  them. The site itself doesn't change.
 - Homepage: the project names are plain text, since each card has a GitHub link,
   and the status badges sit on their own line.
 - All pages: the link to `style.css` has a version that changes with the file,

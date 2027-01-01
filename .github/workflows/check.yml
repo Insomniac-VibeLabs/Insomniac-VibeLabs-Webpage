@@ -49,3 +49,28 @@ jobs:
             --accept 200..=299,429
             --remap "https://insomniac-vibelabs.github.io/Insomniac-VibeLabs-Webpage/ file://${{ github.workspace }}/"
             "./*.html" sitemap.xml
+
+  # The repository is public, so a password or key in any commit is exposed,
+  # even if a later commit removes it. This reads every commit behind the PR.
+  # Findings are redacted because the logs are public too.
+  secrets:
+    name: Leaked passwords and keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan with gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          file="gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -fsSLO --retry 3 "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/$file"
+          echo "$SHA256  $file" | sha256sum --check
+          tar -xzf "$file" gitleaks
+          ./gitleaks git "$GITHUB_WORKSPACE" --log-opts=HEAD --redact --verbose --no-banner
