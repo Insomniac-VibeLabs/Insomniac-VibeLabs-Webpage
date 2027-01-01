@@ -128,7 +128,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7cedc4f7">
+<link rel="stylesheet" href="style.css?v=1a4fd254">
 </head>
 <body>
 
@@ -149,9 +149,10 @@
       <p class="note">It isn't code-signed, so Windows may show a warning the first time. On Linux it needs a kernel with Landlock, which means 5.13 or newer.</p>
       <p class="note" id="hash-link">To check your download, compare its SHA-256 with the one on the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">latest release</a>.</p>
       <div class="note" id="hashes" hidden>
-        <p>To check your download, compare its SHA-256 with the one from the <a id="release" href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">GitHub release</a>:</p>
-        <p>Windows SHA-256<br><code id="hash-windows"></code></p>
-        <p>Linux SHA-256<br><code id="hash-linux"></code></p>
+        <h2>SHA-256 hashes</h2>
+        <p>These come from the <a id="release" href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">GitHub release</a>. Compare them with your download.</p>
+        <p>Windows<br><code id="hash-windows"></code></p>
+        <p>Linux<br><code id="hash-linux"></code></p>
       </div>
     </div>
     <img class="emblem" src="masw-logo.svg" alt="MASW logo: a skull in the crosshairs" width="200" height="200">

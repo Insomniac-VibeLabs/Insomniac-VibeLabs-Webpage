@@ -101,7 +101,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7cedc4f7">
+<link rel="stylesheet" href="style.css?v=1a4fd254">
 </head>
 <body>
 
@@ -122,9 +122,10 @@
       <p class="note">The MCP proxy only talks over stdio. An agent on another machine has to come in through SSH, and that's only been checked in one container so far.</p>
       <p class="note" id="hash-link">pip checks the download for you. To check a file yourself, compare its SHA-256 with the one on <a href="https://pypi.org/project/two-key/">PyPI</a>.</p>
       <div class="note" id="hashes" hidden>
-        <p>pip checks the download for you. To check a file yourself, compare its SHA-256 with the one from <a href="https://pypi.org/project/two-key/">PyPI</a>:</p>
-        <p>Package (.whl) SHA-256<br><code id="hash-wheel"></code></p>
-        <p>Source (.tar.gz) SHA-256<br><code id="hash-source"></code></p>
+        <h2>SHA-256 hashes</h2>
+        <p>These come from <a href="https://pypi.org/project/two-key/">PyPI</a>. pip checks the download for you.</p>
+        <p>Package (.whl)<br><code id="hash-wheel"></code></p>
+        <p>Source (.tar.gz)<br><code id="hash-source"></code></p>
       </div>
     </div>
   </div>
