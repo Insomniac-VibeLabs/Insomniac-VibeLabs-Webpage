@@ -7,6 +7,8 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 - Every pull request is now checked for broken links and invalid HTML
   (`.github/workflows/check.yml`).
+- Homepage: removed the "energy trading" topic link. GitHub's page for it gives
+  a 404.
 - Homepage: the topic lists have `role="group"`, so their "Topics" label is
   valid HTML. Nothing looks different.
 - All pages: the name is now written "Insomniac VibeLabs", without the hyphen,
