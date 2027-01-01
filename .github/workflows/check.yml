@@ -24,6 +24,18 @@ jobs:
       - name: Check HTML
         run: npx --yes html-validate@11.30.0 --preset standard "*.html"
 
+      # Browsers keep style.css for a while, so a page could show up with old
+      # styles. The version in its address changes with the file and avoids that.
+      - name: Check stylesheet version
+        if: ${{ !cancelled() }}
+        run: |
+          link="style.css?v=$(sha256sum style.css | cut -c1-8)"
+          missing=$(grep -LF "href=\"$link\"" *.html || true)
+          if [ -n "$missing" ]; then
+            echo "style.css changed. Link to it as $link in:" $missing
+            exit 1
+          fi
+
       # Links to our own address are checked against the files in the PR, so a
       # new page passes before it is live. 429 means "too many requests", not
       # a broken link. Runs even if the HTML check failed, to report both.

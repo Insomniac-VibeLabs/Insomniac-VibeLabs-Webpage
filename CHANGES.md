@@ -5,6 +5,9 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- All pages: the link to `style.css` has a version that changes with the file,
+  so returning visitors don't see a new page with old styles. The pull request
+  check fails if `style.css` changes and the links don't, and says what to use.
 - Homepage: each project card has a status badge, links to GitHub and the
   download, and six topic tags. The full tag lists are now on the project
   pages, under "Topics".
