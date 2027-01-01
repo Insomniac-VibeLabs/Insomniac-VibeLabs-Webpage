@@ -9,6 +9,9 @@ Changes to the Insomniac-VibeLabs website, newest first. Entries before
   (Claude, Gemini and Grok so far).
 - All pages: the last footer line says the same, so "we" and "us" make sense
   on a page opened directly.
+- Homepage: removed the "Still awake?" section. It repeated the "More about"
+  links on the project cards, which stay. The unused `.pages` styles are gone
+  from `style.css`.
 
 ## 2026-12-31
 
