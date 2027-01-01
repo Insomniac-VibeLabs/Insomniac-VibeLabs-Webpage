@@ -187,3 +187,6 @@
   }
   .start .facts { margin-bottom: .4rem; font-size: .95rem; }
   .start .note { color: var(--muted); font-size: .95rem; }
+  .start .note h2 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; }
+  .start .note p { margin-bottom: .4rem; }
+  .start .note code { overflow-wrap: anywhere; color: var(--text); font-size: .85rem; }

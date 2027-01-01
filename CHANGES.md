@@ -5,6 +5,12 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Project pages: the quick-start boxes read the version when the page opens, so
+  a new release needs no edit there. MASW also shows the SHA-256 of both
+  downloads from its newest GitHub release, and two-key shows the SHA-256 of its
+  files on PyPI. If that fails, they link to the release or PyPI instead.
+  Enerchain has no packaged download, so it has a version but no SHA-256. These
+  scripts are the site's first JavaScript.
 - Pull requests are checked for leaked passwords and keys, in every commit behind
   them. The site itself doesn't change.
 - Homepage: the project names are plain text, since each card has a GitHub link,
