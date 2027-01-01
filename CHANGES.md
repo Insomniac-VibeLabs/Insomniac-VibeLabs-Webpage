@@ -5,6 +5,8 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Homepage: the project names are plain text, since each card has a GitHub link,
+  and the status badges sit on their own line.
 - All pages: the link to `style.css` has a version that changes with the file,
   so returning visitors don't see a new page with old styles. The pull request
   check fails if `style.css` changes and the links don't, and says what to use.
