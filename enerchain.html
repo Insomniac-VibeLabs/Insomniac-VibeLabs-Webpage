@@ -117,14 +117,6 @@
         },
         {
           "@type": "Question",
-          "name": "What if the grid operator tries to cheat a supplier?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It can't forge a lower count, but it could try to get an honest one ignored, so the repo has a rule for each way. A wiped meter signs a last tamper record. A silent or revoked grid meter sends the generator's kilowatt-hours to escrow, which a quorum of certifiers can release. Revocations need a listed reason and evidence, give the supplier 30 days to contest unless a bigger quorum signs, and no single industry can approve one alone. Pairing starts from the counts on the day the supplier asks. An optional third meter on the site's own use flags energy taken before the grid meter. Small taps slip under the loss allowance, and it's all simulation so far."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Is it built?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -157,6 +149,19 @@
     <a href="./" aria-label="Insomniac VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
     <h1>enerchain</h1>
     <p class="tagline">Power is the new gold. Allegedly. We're testing the idea.</p>
+    <div class="start">
+      <p class="links">
+        <a href="https://github.com/Insomniac-VibeLabs/enerchain">GitHub</a>
+        <a href="https://github.com/Insomniac-VibeLabs/enerchain/blob/main/WHITEPAPER.md">Whitepaper</a>
+        <a href="https://github.com/Insomniac-VibeLabs/enerchain/blob/main/docs/how-to.md">How-to</a>
+      </p>
+      <pre><code>git clone https://github.com/Insomniac-VibeLabs/enerchain
+cd enerchain
+pip install -e .
+enerchain demo</code></pre>
+      <p class="facts">Prototype 0.0.1 &middot; Apache-2.0 software, CERN-OHL-S-2.0 hardware &middot; Python 3.10 or newer</p>
+      <p class="note">The demo runs a pretend three-day solar site on your own computer. It's simulation only: no meter has been built, and the tokens aren't worth anything.</p>
+    </div>
   </div>
 </header>
 
@@ -231,7 +236,7 @@
 
   <section>
     <h2>Where enerchain is headed</h2>
-    <p>Here's the loose roadmap. It's phases, not a schedule, and nothing has dates. The order can shuffle if a better idea turns up at 3 a.m.</p>
+    <p>Here's the loose roadmap, in phases. There are no dates, because the later ones need real hardware, and hardware takes as long as it takes.</p>
 
     <figure class="map" aria-labelledby="map-caption">
       <ol class="path">
@@ -280,12 +285,33 @@
     <p>One meter can only say that energy passed through it. It can't say where that energy came from. So the generator meter says the power was made, the grid meter says it left the site, net of what came in, and the ledger credits the smaller count. A meter with no partner mints nothing. The pairing also caps the damage: a meter that's been opened or fooled can't mint past what the other one saw. If one person controls both meters and opens them together while they're unpowered, that cap doesn't help. It's on the open-items list.</p>
     <h3>What stops someone from cycling a battery to farm coins?</h3>
     <p>Meters only mint on net export. A battery that buys from the grid at night and sells it back at noon never pushes the net-export high-water mark up, so it mints nothing. There's a test for exactly that.</p>
-    <h3>What if the grid operator tries to cheat a supplier?</h3>
-    <p>It can't forge a lower count, but it could try to get an honest one ignored, so the repo has a rule for each way. A wiped meter signs a last tamper record. A silent or revoked grid meter sends the generator's kilowatt-hours to escrow, which a quorum of certifiers can release. Revocations need a listed reason and evidence, give the supplier 30 days to contest unless a bigger quorum signs, and no single industry can approve one alone. Pairing starts from the counts on the day the supplier asks. An optional third meter on the site's own use flags energy taken before the grid meter. Small taps slip under the loss allowance, and it's all simulation so far.</p>
     <h3>Is it built?</h3>
     <p>The software is real and runs: a Python ledger, wallet and devnet, plus chip RTL that simulates end to end and signer firmware tested on a host. The hardware is not: nothing has been built or taped out, and there's no chip layout yet. It's a research prototype with no independent review.</p>
     <h3>Is a token worth anything?</h3>
     <p>Right now, no. Nothing runs outside a test network, and the repo says its test keys and wallets must not hold value. Longer term it's an open question. Supply has no cap, and nothing lets you trade a token back for energy. Whether anyone would want to hold one is the idea being tested, not something the code proves.</p>
+  </section>
+
+  <section>
+    <h2>Topics</h2>
+    <p class="topics" role="group" aria-label="Topics">
+      <a href="https://github.com/topics/cryptocurrency">cryptocurrency</a>
+      <a href="https://github.com/topics/dilithium">Dilithium</a>
+      <a href="https://github.com/topics/distributed-ledger">distributed ledger</a>
+      <a href="https://github.com/topics/electricity">electricity</a>
+      <a href="https://github.com/topics/energy">energy</a>
+      <a href="https://github.com/topics/ml-dsa">ML-DSA</a>
+      <a href="https://github.com/topics/open-hardware">open hardware</a>
+      <a href="https://github.com/topics/post-quantum-cryptography">post-quantum cryptography</a>
+      <a href="https://github.com/topics/proof-of-generation">proof of generation</a>
+      <a href="https://github.com/topics/prosumer">prosumer</a>
+      <a href="https://github.com/topics/python">Python</a>
+      <a href="https://github.com/topics/renewable-energy">renewable energy</a>
+      <a href="https://github.com/topics/smart-grid">smart grid</a>
+      <a href="https://github.com/topics/smart-meter">smart meter</a>
+      <a href="https://github.com/topics/solar">solar</a>
+      <a href="https://github.com/topics/verilog">Verilog</a>
+      <a href="https://github.com/topics/whitepaper">whitepaper</a>
+    </p>
   </section>
 
   <section>
@@ -301,7 +327,7 @@
     <h2 id="contact">Contact us</h2>
     <p><a href="mailto:insomniacvibelabs@gmail.com">insomniacvibelabs@gmail.com</a></p>
     <p><a href="./">Back to all projects</a></p>
-    <p>&copy; 2026 <span class="org">Insomniac VibeLabs</span>. All rights reserved.</p>
+    <p>Site content &copy; 2026 <span class="org">Insomniac VibeLabs</span>. The code is under each repo's own license.</p>
     <p>Made late by one human and some AI agents, probably while it was dark out.</p>
   </div>
 </footer>
