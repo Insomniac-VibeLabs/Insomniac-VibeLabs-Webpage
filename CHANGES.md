@@ -5,6 +5,12 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Project pages: on a desktop screen they use the homepage's three columns.
+  Text sits beside its picture, lists become cards, questions run in three
+  columns, and the roadmap runs left to right. The phone layout is the same.
+  Two words changed in the roadmap captions: "before" and "after" the glowing
+  dot, not "above" and "below".
+- MASW page: the full name is on its own line under "MASW" at every width.
 - Project pages: the quick-start boxes read the version when the page opens, so
   a new release needs no edit there. MASW also shows the SHA-256 of both
   downloads from its newest GitHub release, and two-key shows the SHA-256 of its
