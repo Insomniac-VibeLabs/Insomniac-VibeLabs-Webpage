@@ -133,3 +133,36 @@
   .shot { margin: 1.25rem 0; }
   .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
   .shot figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; }
+
+  /* Homepage: one column on a phone. On a wide screen every section uses the
+     same three columns, and projects beyond three wrap to a new row. */
+  .home .hero section { border-top: 0; }
+  @media (min-width: 64rem) {
+    .home .wrap { max-width: 98rem; }
+    .home .hero, .home main > section, .home footer .wrap, .home .repos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+    .home .hero { align-items: center; padding: 3.5rem 0 3rem; }
+    .home .hero header, .home .hero section { padding: 0; }
+    .home .hero h1 { font-size: clamp(1.9rem, 2.9vw, 3rem); }
+    .home .hero section { grid-column: 2 / -1; padding-left: 1.5rem; font-size: clamp(1.15rem, 1.35vw, 1.4rem); }
+    .home .hero h2 { font-size: 1.75rem; }
+    .home .intro { grid-column: 2 / -1; padding-left: 1.5rem; }
+    .home .fine { padding-left: 1.5rem; margin: 0; }
+    .home footer .wrap { align-items: baseline; }
+    .home footer h2 { grid-column: 1 / -1; }
+    .home footer p { margin: 0; }
+    .home footer p:not(:nth-of-type(1)) { padding-left: 1.5rem; }
+
+    /* Each card borrows five rows (name, hook, summary, link, topics) so the
+       parts line up from card to card. */
+    .home .repos { grid-column: 1 / -1; margin-top: 1.5rem; row-gap: 0; }
+    .home .repos li {
+      display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0;
+      align-content: start; margin-bottom: 1.25rem; padding: 1.5rem;
+    }
+    .home .repos .more { justify-self: start; margin-top: 0; }
+    .home .repos .topics { align-content: flex-start; margin-top: 1.1rem; }
+  }

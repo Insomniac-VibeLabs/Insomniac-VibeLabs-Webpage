@@ -146,7 +146,7 @@
 
   <section>
     <h2>The short version</h2>
-    <p>MASW is short for Malware Analyzer and Signature Writer, and that's the whole job. You drop in a file that looks wrong, and it takes the file apart without running it: strings, certificates, code and likely behavior, with the interesting parts marked and a reason next to each mark. Then you pick the ones worth hunting for, and it writes the YARA, Sigma, Suricata, Snort or ClamAV rules for you. It's one file for Windows or Linux, nothing to install, and the code lives in <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer">Malware-Analyzer-and-Signature-Writer</a> on GitHub.</p>
+    <p>MASW is short for Malware Analyzer and Signature Writer, and that's the whole job. You drop in a file that looks wrong, and it takes the file apart without running it: strings, certificates, code and likely behavior, with the interesting parts marked and a reason next to each mark. Then you pick the ones worth hunting for, and it writes the YARA, Sigma, Suricata, Snort or ClamAV rules for you, which are how other security tools learn to spot it. It's one file for Windows or Linux, nothing to install, and the code lives in <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer">Malware-Analyzer-and-Signature-Writer</a> on GitHub, open source under the MIT license.</p>
     <figure class="shot">
       <img src="og-masw.png" width="1280" height="720" alt="Diagram of an odd file going into MASW, shown as a skull with a crosshair for an eye inside a dotted box, and a checked list of rules coming out the other side.">
       <figcaption>Odd file in, rules out. Nothing gets double-clicked along the way.</figcaption>
