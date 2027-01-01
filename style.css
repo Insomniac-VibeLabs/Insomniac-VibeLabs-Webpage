@@ -70,12 +70,19 @@
   .diff li { margin-bottom: .7rem; }
   .diff strong { color: var(--text); font-weight: 600; }
   .repos .hook { font: 400 1.05rem/1.5 var(--serif); color: var(--text); font-style: italic; }
-  .repos .topics { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
-  .repos .topics a {
+  .topics { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+  .topics a {
     font: 500 .78rem/1.3 var(--sans); padding: .2rem .6rem;
     border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
   }
-  .repos .name { font: 600 1.15rem/1.4 var(--serif); display: block; margin-bottom: .35rem; }
+  .repos .title { margin-bottom: .35rem; }
+  .repos .name { font: 600 1.15rem/1.4 var(--serif); }
+  .badge {
+    display: inline-block; margin-left: .4rem; vertical-align: .1em;
+    font: 500 .75rem/1.3 var(--sans); padding: .15rem .55rem; white-space: nowrap;
+    border-radius: 999px; background: rgba(209, 188, 161, .14); color: var(--moon);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
   .repos p { color: var(--muted); font-size: 1rem; }
 
   .fine { color: var(--muted); font-size: .95rem; }
@@ -129,7 +136,7 @@
   .subhead h1 { margin-bottom: .75rem; }
   .subhead h1 .full { display: inline-block; font-size: 1.25rem; line-height: 1.4; letter-spacing: 0; }
   .subhead .emblem { display: block; width: 200px; height: 200px; margin: 1.75rem auto 0; }
-  .repos .more { display: inline-block; margin-top: .85rem; font-weight: 500; }
+  .repos .more { font-weight: 500; }
   .shot { margin: 1.25rem 0; }
   .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
   .shot figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; }
@@ -163,6 +170,19 @@
       display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0;
       align-content: start; margin-bottom: 1.25rem; padding: 1.5rem;
     }
-    .home .repos .more { justify-self: start; margin-top: 0; }
+    .home .repos .links { align-content: flex-start; margin: 0; }
     .home .repos .topics { align-content: flex-start; margin-top: 1.1rem; }
   }
+
+  /* Quick-start box under a project page's title */
+  .start {
+    margin: 1.75rem auto 0; padding: 1.15rem 1.25rem; text-align: left;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .start .links a { font-weight: 500; }
+  .start pre {
+    margin: 0 0 1rem; padding: .7rem .9rem; overflow-x: auto;
+    background: var(--deep); border-radius: 6px; font-size: .9rem; line-height: 1.6;
+  }
+  .start .facts { margin-bottom: .4rem; font-size: .95rem; }
+  .start .note { color: var(--muted); font-size: .95rem; }

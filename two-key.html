@@ -111,6 +111,16 @@
     <a href="./" aria-label="Insomniac VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
     <h1>two-key</h1>
     <p class="tagline">Two keys, one agent, and the agent doesn't get to hold either.</p>
+    <div class="start">
+      <p class="links">
+        <a href="https://github.com/Insomniac-VibeLabs/two-key/blob/main/docs/QUICKSTART.md">Quickstart</a>
+        <a href="https://github.com/Insomniac-VibeLabs/two-key">GitHub</a>
+        <a href="https://pypi.org/project/two-key/">PyPI</a>
+      </p>
+      <pre><code>pip install "two-key[yaml]"</code></pre>
+      <p class="facts">Beta 0.9.1 &middot; Apache-2.0 &middot; Python 3.10 to 3.14 &middot; Linux, macOS and Windows</p>
+      <p class="note">The MCP proxy only talks over stdio. An agent on another machine has to come in through SSH, and that's only been checked in one container so far.</p>
+    </div>
   </div>
 </header>
 
@@ -148,8 +158,8 @@
 
 
   <section>
-    <h2>Three little windows</h2>
-    <p>Not everyone wants to read a ledger in a terminal or hand-edit YAML at midnight, so there are three small desktop windows. They're all optional and they all run on your own machine.</p>
+    <h2>Three simple desktop apps</h2>
+    <p>Not everyone wants to read a ledger in a terminal or hand-edit YAML at midnight, so there are three simple desktop apps: one to set it up, one to browse the ledger, and one to edit the constitution (the signed rulebook). They're all optional and they all run on your own machine.</p>
     <figure class="shot">
       <img src="two-key-ledger-view.png" width="1400" height="760" alt="The Two-Key ledger viewer showing six decision entries filtered from a verified ledger, with one denied entry selected and its details below.">
       <figcaption><code>two-key ledger-view</code> is a read-only look at the audit ledger. It checks the hash chain when it opens, and you can filter, search, and pick which columns to see.</figcaption>
@@ -198,8 +208,8 @@
         </li>
         <li class="done">
           <span class="tag">0.8.0</span>
-          <span class="step">Judges see history, and two little windows</span>
-          <span class="why">Judges get a summary of recent decisions, so a repeated bill or a burst of denials stands out. Each judge&rsquo;s vote is recorded. One proxy per agent. A ledger viewer and a constitution editor, both small windows.</span>
+          <span class="step">Judges see history, and two desktop apps</span>
+          <span class="why">Judges get a summary of recent decisions, so a repeated bill or a burst of denials stands out. Each judge&rsquo;s vote is recorded. One proxy per agent. A ledger viewer and a constitution editor, both simple desktop apps.</span>
         </li>
         <li class="done">
           <span class="tag">0.9.0</span>
@@ -242,6 +252,30 @@
 
 
   <section>
+    <h2>Topics</h2>
+    <p class="topics" role="group" aria-label="Topics">
+      <a href="https://github.com/topics/agent-authorization">agent authorization</a>
+      <a href="https://github.com/topics/agent-security">agent security</a>
+      <a href="https://github.com/topics/agentic-ai">agentic AI</a>
+      <a href="https://github.com/topics/ai-agents">AI agents</a>
+      <a href="https://github.com/topics/ai-governance">AI governance</a>
+      <a href="https://github.com/topics/ai-safety">AI safety</a>
+      <a href="https://github.com/topics/ai-security">AI security</a>
+      <a href="https://github.com/topics/audit-log">audit log</a>
+      <a href="https://github.com/topics/authorization">authorization</a>
+      <a href="https://github.com/topics/capability-tokens">capability tokens</a>
+      <a href="https://github.com/topics/guardrails">guardrails</a>
+      <a href="https://github.com/topics/llm">LLM</a>
+      <a href="https://github.com/topics/llm-as-judge">LLM as a judge</a>
+      <a href="https://github.com/topics/llm-security">LLM security</a>
+      <a href="https://github.com/topics/policy-as-code">policy as code</a>
+      <a href="https://github.com/topics/policy-engine">policy engine</a>
+      <a href="https://github.com/topics/prompt-injection">prompt injection</a>
+      <a href="https://github.com/topics/python">Python</a>
+    </p>
+  </section>
+
+  <section>
     <h2>Disclaimer</h2>
     <p class="fine">Everything here, including the code, documentation, and this page, is provided "as is," without warranty of any kind, express or implied, including fitness for a particular purpose, accuracy, or non-infringement. <span class="org">Insomniac VibeLabs</span> accepts no liability for any damages, losses, or other consequences arising from use of, or reliance on, any of it.</p>
     <p class="fine">This is a hobby project and a beta. It hasn't had independent review, so don't count on it to protect, or pay for, anything that matters. See the repository for its license terms.</p>
@@ -254,7 +288,7 @@
     <h2 id="contact">Contact us</h2>
     <p><a href="mailto:insomniacvibelabs@gmail.com">insomniacvibelabs@gmail.com</a></p>
     <p><a href="./">Back to all projects</a></p>
-    <p>&copy; 2026 <span class="org">Insomniac VibeLabs</span>. All rights reserved.</p>
+    <p>Site content &copy; 2026 <span class="org">Insomniac VibeLabs</span>. The code is under each repo's own license.</p>
     <p>Made late by one human and some AI agents, probably while it was dark out.</p>
   </div>
 </footer>

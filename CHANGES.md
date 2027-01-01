@@ -5,6 +5,18 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Homepage: each project card has a status badge, links to GitHub and the
+  download, and six topic tags. The full tag lists are now on the project
+  pages, under "Topics".
+- Project pages: a quick-start box under the title with the links, install
+  command, version, license and the main install caveats.
+- MASW page: brought up to date with 0.9.0, which reads Office documents, PDFs
+  and emails. That was described as not released yet.
+- Two-Key page: the "little windows" are now called desktop apps.
+- Enerchain page: a different roadmap intro, and one quick question removed
+  because the section on the grid operator already answers it.
+- All pages: the footer says the site content is copyrighted and the code is
+  under each repo's license, in place of "All rights reserved".
 - Homepage: on a wide screen the projects sit three across, and the intro,
   disclaimer and footer use the full width. Phones still get one column. The
   new styles in `style.css` only apply to `body.home`.

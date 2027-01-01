@@ -77,7 +77,7 @@
           "name": "What is MASW, in plain terms?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer."
+            "text": "It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, a document, an email, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer."
           }
         },
         {
@@ -138,6 +138,16 @@
     <a href="./" aria-label="Insomniac VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
     <h1>MASW <span class="full">(Malware Analyzer and Signature Writer)</span></h1>
     <p class="tagline">Got a weird file? Don't double-click it.</p>
+    <div class="start">
+      <p class="links">
+        <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest/download/MASW.exe">Download for Windows</a>
+        <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest/download/MASW-linux-x86_64">Download for Linux</a>
+        <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md">Guide</a>
+        <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer">GitHub</a>
+      </p>
+      <p class="facts">Early release 0.9.0 &middot; MIT &middot; 64-bit Windows and Linux &middot; one file, nothing to install</p>
+      <p class="note">It isn't code-signed, so Windows may show a warning the first time. On Linux it needs a kernel with Landlock, which means 5.13 or newer.</p>
+    </div>
     <img class="emblem" src="masw-logo.svg" alt="MASW logo: a skull in the crosshairs" width="200" height="200">
   </div>
 </header>
@@ -151,14 +161,14 @@
       <img src="og-masw.png" width="1280" height="720" alt="Diagram of an odd file going into MASW, shown as a skull with a crosshair for an eye inside a dotted box, and a checked list of rules coming out the other side.">
       <figcaption>Odd file in, rules out. Nothing gets double-clicked along the way.</figcaption>
     </figure>
-    <p>Fair warning up front: it's young and it changes quickly. The simulation of Linux programs, for one, has only met harmless programs so far, not real malware. Test every signature before you deploy it. This page describes 0.8.0, the version you can download today, and says so where something is newer than that.</p>
+    <p>Fair warning up front: it's young and it changes quickly. The simulation of Linux programs, for one, has only met harmless programs so far, not real malware. Test every signature before you deploy it. This page describes 0.9.0, the version you can download today.</p>
   </section>
 
   <section>
     <h2>From weird file to working rule</h2>
     <p>Here's roughly how a night with it goes. The screenshots all show MASW's own harmless test files.</p>
     <ol class="diff">
-      <li><strong>Drop it in.</strong> A Windows or Linux program, a script, a Windows installer, or an archive full of files. Archives and installers open as a list, and you tick what you want looked at. Password-protected archives are fine, since that's how samples usually travel.</li>
+      <li><strong>Drop it in.</strong> A Windows or Linux program, a script, a Windows installer, an Office document, a PDF, an email, or an archive full of files. Archives and installers open as a list, and you tick what you want looked at. Password-protected archives are fine, since that's how samples usually travel.</li>
       <li><strong>See what's marked.</strong> The first results show up right away, and a deeper look through the code carries on in the background. Behavior is mapped to MITRE ATT&amp;CK, a public catalog of the tricks attackers use. Yellow means you could build a signature on it. Red means ordinary programs rarely do this, or it's on a malware or phishing feed, or on a list you added. Red is a reason to look closer, not a verdict.</li>
     </ol>
     <figure class="shot">
@@ -207,7 +217,7 @@
     <ul class="diff">
       <li><strong>It can't tell you a file is safe.</strong> Finding little only means it found little. A program can notice the simulation and behave.</li>
       <li><strong>It doesn't judge certificates.</strong> You see who signed a file and whether it was changed afterwards, but not whether the certificate is trusted or revoked.</li>
-      <li><strong>It doesn't know every file or processor.</strong> RAR archives don't open. In 0.8.0, Office documents, PDFs and emails get only the basics, macros not included, though that's about to change (see below). Most other file types get only hashes and strings.</li>
+      <li><strong>It doesn't know every file or processor.</strong> RAR archives don't open. Most other file types get only hashes and strings.</li>
       <li><strong>No macOS.</strong> The isolation isn't there yet, so by default it refuses to run.</li>
     </ul>
     <p class="fine">The full list, with the exact numbers, is under <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md#limits-you-should-know">limits you should know</a> in the guide.</p>
@@ -215,7 +225,7 @@
 
   <section>
     <h2>How MASW got here</h2>
-    <p>The first release came out on December 24, 2026, and four more followed the next day. By December 30 there were nine. Nobody was sleeping anyway.</p>
+    <p>The first release came out on December 24, 2026, and four more followed the next day. By New Year's Eve there were ten. Nobody was sleeping anyway.</p>
 
     <figure class="map" aria-labelledby="map-caption">
       <ol class="path">
@@ -254,24 +264,24 @@
           <span class="step">Simulates further, cries wolf less</span>
           <span class="why">The simulation follows Go programs and background tasks on Windows. Feed matches that mean nothing by themselves are set aside.</span>
         </li>
-        <li class="now">
-          <span class="tag">Today &middot; 0.8.0</span>
+        <li class="done">
+          <span class="tag">0.8.0</span>
           <span class="step">Faster, and tidier rules</span>
           <span class="why">The deep analysis starts by itself and usually takes seconds. You decide which clues a rule needs together, and you can update MITRE ATT&amp;CK with a button.</span>
         </li>
-        <li>
-          <span class="tag">In the repo &middot; not released yet</span>
+        <li class="now">
+          <span class="tag">Today &middot; 0.9.0</span>
           <span class="step">Documents, emails, and picking up where you left off</span>
           <span class="why">Reads Office files, PDFs and emails, macros and all, without opening them. Saves your work as investigations. Checks every file you open against your own YARA rules.</span>
         </li>
       </ol>
-      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped, and the one below it is written but not in a release yet.</figcaption>
+      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped.</figcaption>
     </figure>
 
     <p>That last one is worth a peek, since plenty of trouble starts with an invoice that isn't one. MASW pulls the macros and scripts out of a document, unscrambles them, lists every link, and hands you the attachments as files of their own. It never opens the thing with Office, a PDF reader or a mail program.</p>
     <figure class="shot">
       <img src="masw-document.png" width="1400" height="860" loading="lazy" alt="The MASW document page: a macro from a Word document with its split command put together, and the line that starts it marked in red.">
-      <figcaption>A Word macro, unscrambled. In the repo now, but not in 0.8.0.</figcaption>
+      <figcaption>A Word macro, unscrambled.</figcaption>
     </figure>
     <p>Past that there's no written roadmap, so we won't make one up here. The <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/CHANGELOG.md">changelog</a> has every detail of what shipped, and the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md">guide</a> explains every page and command. If you want to try it, the newest build is on the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">releases page</a>. Everything is public on <a href="https://github.com/Insomniac-VibeLabs">GitHub</a> if you want to poke around.</p>
   </section>
@@ -279,7 +289,7 @@
   <section>
     <h2>Quick questions</h2>
     <h3>What is MASW, in plain terms?</h3>
-    <p>It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer.</p>
+    <p>It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, a document, an email, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer.</p>
     <h3>Does it run the malware?</h3>
     <p>No. The file is read, never started. Simulate comes closest: it follows the program one instruction at a time on a processor that exists only in software, inside a pretend Windows or Linux with no way out to your files or the internet. Scripts are only read too, and never handed to an interpreter.</p>
     <h3>Can it tell me a file is safe?</h3>
@@ -290,6 +300,28 @@
     <p>It never uploads a file. When you press Check feeds, it downloads public threat feeds, compares them on your own computer, and asks one public service (CIRCL hashlookup) about the file's hash, which is its fingerprint. Other services are only asked when you say so, and asking about a domain or an address needs a second yes. At start it also checks whether there's a newer MITRE ATT&amp;CK, which says nothing about your files and can be switched off. The exception to keep in mind is AI: if you share a file's results with a cloud agent or a model on a server, whatever it reads goes there. That's off until you allow it, file by file.</p>
     <h3>What does it run on?</h3>
     <p>64-bit Windows and Linux PCs, as one file with nothing to install. The Linux build is made for Ubuntu 22.04, Debian 12, Fedora, openSUSE or newer, and needs a kernel with Landlock (5.13 or later). It isn't code-signed, so Windows may grumble the first time. There's no macOS version, because the isolation isn't there yet.</p>
+  </section>
+
+  <section>
+    <h2>Topics</h2>
+    <p class="topics" role="group" aria-label="Topics">
+      <a href="https://github.com/topics/detection-engineering">detection engineering</a>
+      <a href="https://github.com/topics/dfir">DFIR</a>
+      <a href="https://github.com/topics/disassembler">disassembler</a>
+      <a href="https://github.com/topics/ioc">IOC</a>
+      <a href="https://github.com/topics/local-llm">local LLM</a>
+      <a href="https://github.com/topics/malware-analysis">malware analysis</a>
+      <a href="https://github.com/topics/misp">MISP</a>
+      <a href="https://github.com/topics/mitre-attack">MITRE ATT&amp;CK</a>
+      <a href="https://github.com/topics/pcap">PCAP</a>
+      <a href="https://github.com/topics/sigma">Sigma</a>
+      <a href="https://github.com/topics/snort">Snort</a>
+      <a href="https://github.com/topics/static-analysis">static analysis</a>
+      <a href="https://github.com/topics/suricata">Suricata</a>
+      <a href="https://github.com/topics/threat-hunting">threat hunting</a>
+      <a href="https://github.com/topics/threat-intelligence">threat intelligence</a>
+      <a href="https://github.com/topics/yara">YARA</a>
+    </p>
   </section>
 
   <section>
@@ -305,7 +337,7 @@
     <h2 id="contact">Contact us</h2>
     <p><a href="mailto:insomniacvibelabs@gmail.com">insomniacvibelabs@gmail.com</a></p>
     <p><a href="./">Back to all projects</a></p>
-    <p>&copy; 2026 <span class="org">Insomniac VibeLabs</span>. All rights reserved.</p>
+    <p>Site content &copy; 2026 <span class="org">Insomniac VibeLabs</span>. The code is under each repo's own license.</p>
     <p>Made late by one human and some AI agents, probably while it was dark out.</p>
   </div>
 </footer>
