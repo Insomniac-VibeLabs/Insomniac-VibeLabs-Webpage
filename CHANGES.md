@@ -1,10 +1,12 @@
 # Changes
 
-Changes to the Insomniac-VibeLabs website, newest first. Entries before
+Changes to the Insomniac VibeLabs website, newest first. Entries before
 2026-10-09 are in the commit history only.
 
 ## 2027-01-01
 
+- All pages: the name is now written "Insomniac VibeLabs", without the hyphen,
+  in the text, titles, share text and `og-home.png`. Web addresses keep it.
 - Homepage: "Who we are" now says that "we" is one person plus AI agents
   (Claude, Gemini and Grok so far).
 - All pages: the last footer line says the same, so "we" and "us" make sense
