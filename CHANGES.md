@@ -5,6 +5,10 @@ Changes to the Insomniac VibeLabs website, newest first. Entries before
 
 ## 2027-01-01
 
+- Every pull request is now checked for broken links and invalid HTML
+  (`.github/workflows/check.yml`).
+- Homepage: the topic lists have `role="group"`, so their "Topics" label is
+  valid HTML. Nothing looks different.
 - All pages: the name is now written "Insomniac VibeLabs", without the hyphen,
   in the text, titles, share text and `og-home.png`. Web addresses keep it.
 - Homepage: "Who we are" now says that "we" is one person plus AI agents
