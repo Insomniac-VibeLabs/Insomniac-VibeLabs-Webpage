@@ -101,16 +101,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1a4fd254">
+<link rel="stylesheet" href="style.css?v=525e687e">
 </head>
-<body>
+<body class="project">
 
 <header class="subhead">
   <div class="wrap">
-    <a class="back" href="./">&larr; <span class="org">Insomniac VibeLabs</span></a>
-    <a href="./" aria-label="Insomniac VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
-    <h1>two-key</h1>
+    <a class="back" href="./"><img class="mark" src="logo-400.jpg" alt="" width="40" height="40">&larr; <span class="org">Insomniac VibeLabs</span></a>
+    <div class="name">
+    <h1><img class="emblem" src="two-key-logo.png" alt="" width="200" height="200">two-key</h1>
     <p class="tagline">Two keys, one agent, and the agent doesn't get to hold either.</p>
+    </div>
     <div class="start">
       <p class="links">
         <a href="https://github.com/Insomniac-VibeLabs/two-key/blob/main/docs/QUICKSTART.md">Quickstart</a>
@@ -133,7 +134,7 @@
 
 <main class="wrap">
 
-  <section>
+  <section class="lead">
     <h2>The short version</h2>
     <p>Two-Key is a small, open source take on AI agent security and authorization. An agent never holds the keys. It proposes an action, and two independent checks, a policy engine with hard rules and one or more LLM judges, both have to say yes before a single-use capability token lets the action happen. It's built for agents that use tools, so think payments, emails, or changes to a record, and it can sit in front of an existing MCP tool server. The code lives in <a href="https://github.com/Insomniac-VibeLabs/two-key">two-key</a> on GitHub, under the Apache-2.0 license. It grew out of the older two-key-concept repo, which is archived now, and its history came along.</p>
     <figure class="shot">
@@ -164,7 +165,7 @@
   </section>
 
 
-  <section>
+  <section class="shots">
     <h2>Three simple desktop apps</h2>
     <p>Not everyone wants to read a ledger in a terminal or hand-edit YAML at midnight, so there are three simple desktop apps: one to set it up, one to browse the ledger, and one to edit the constitution (the signed rulebook). They're all optional and they all run on your own machine.</p>
     <figure class="shot">
@@ -239,7 +240,7 @@
           <span class="why">Certificates and recovery, FIPS mode, a fuller local screen for configuring things, an optional reputation halt, and more field types.</span>
         </li>
       </ol>
-      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped, and everything below it is still ahead.</figcaption>
+      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots before it already shipped, and everything after it is still ahead.</figcaption>
     </figure>
 
     <p>The MCP proxy, the scanner hooks, the ledger export, the set-up commands, the judge history and now the tool check have all shipped, and the package is on PyPI. Next is 1.0, after a public review. There's one more thing to test properly before then: an agent connecting from another machine. Today the proxy only talks over stdio, so that goes through SSH, and it's only been checked in one container. Certificates and FIPS mode wait until after 1.0.</p>
@@ -249,12 +250,14 @@
 
   <section>
     <h2>Quick questions</h2>
+    <div class="faq">
     <h3>How do you keep a prompt-injected AI agent from doing something dumb?</h3>
     <p>Two-Key never lets the agent hold the keys. The agent only proposes an action, and two separate checks have to say yes. The first is a rules-based policy engine: it ignores the chatty English and only looks at a few hard facts about the call, like which tool, how much money, what kind of data, who's on the receiving end, and whether it can be undone, plus any extra fields you define. If anything's off, or the engine hits an error, the answer is no. The second is one or more LLM judges, never the agent itself, who vote on whether the action fits what the owner wrote down in plain language. Only when both agree does a short-lived, single-use token get issued. A hijacked agent can still ask, it just can't act on its own say-so.</p>
     <h3>How is this different from a prompt-injection filter or a guardrails library?</h3>
     <p>Filters look at the text and ask whether it seems bad. Two-Key asks a different question: is this action allowed, whatever the text says? It checks the real arguments against hard rules, has independent judges weigh in, and only then hands over a single-use token. The two ideas get along fine, and you can run a filter in front of it.</p>
     <h3>What does it work with?</h3>
     <p>Any agent that can hand over its proposed action as data: Grok, ChatGPT, Claude, Gemini, or a local Ollama model. Judges can be xAI/Grok, OpenAI, Anthropic, Gemini, or Ollama too. It's Python 3.10 to 3.14 with one required dependency, and it's on PyPI now (0.9.1), so a plain pip install does it. There's an MCP proxy too, for putting it in front of an existing tool server.</p>
+    </div>
   </section>
 
 
@@ -282,7 +285,7 @@
     </p>
   </section>
 
-  <section>
+  <section class="pairs">
     <h2>Disclaimer</h2>
     <p class="fine">Everything here, including the code, documentation, and this page, is provided "as is," without warranty of any kind, express or implied, including fitness for a particular purpose, accuracy, or non-infringement. <span class="org">Insomniac VibeLabs</span> accepts no liability for any damages, losses, or other consequences arising from use of, or reliance on, any of it.</p>
     <p class="fine">This is a hobby project and a beta. It hasn't had independent review, so don't count on it to protect, or pay for, anything that matters. See the repository for its license terms.</p>

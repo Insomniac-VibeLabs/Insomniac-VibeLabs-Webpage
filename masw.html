@@ -128,16 +128,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1a4fd254">
+<link rel="stylesheet" href="style.css?v=525e687e">
 </head>
-<body>
+<body class="project">
 
 <header class="subhead">
   <div class="wrap">
-    <a class="back" href="./">&larr; <span class="org">Insomniac VibeLabs</span></a>
-    <a href="./" aria-label="Insomniac VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
-    <h1>MASW <span class="full">(Malware Analyzer and Signature Writer)</span></h1>
+    <a class="back" href="./"><img class="mark" src="logo-400.jpg" alt="" width="40" height="40">&larr; <span class="org">Insomniac VibeLabs</span></a>
+    <div class="name">
+    <h1><img class="emblem" src="masw-logo.svg" alt="" width="200" height="200">MASW <span class="full">(Malware Analyzer and Signature Writer)</span></h1>
     <p class="tagline">Got a weird file? Don't double-click it.</p>
+    </div>
     <div class="start">
       <p class="links">
         <a id="get-windows" href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest/download/MASW.exe">Download for Windows</a>
@@ -155,13 +156,12 @@
         <p>Linux<br><code id="hash-linux"></code></p>
       </div>
     </div>
-    <img class="emblem" src="masw-logo.svg" alt="MASW logo: a skull in the crosshairs" width="200" height="200">
   </div>
 </header>
 
 <main class="wrap">
 
-  <section>
+  <section class="lead">
     <h2>The short version</h2>
     <p>MASW is short for Malware Analyzer and Signature Writer, and that's the whole job. You drop in a file that looks wrong, and it takes the file apart without running it: strings, certificates, code and likely behavior, with the interesting parts marked and a reason next to each mark. Then you pick the ones worth hunting for, and it writes the YARA, Sigma, Suricata, Snort or ClamAV rules for you, which are how other security tools learn to spot it. It's one file for Windows or Linux, nothing to install, and the code lives in <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer">Malware-Analyzer-and-Signature-Writer</a> on GitHub, open source under the MIT license.</p>
     <figure class="shot">
@@ -171,7 +171,7 @@
     <p>Fair warning up front: it's young and it changes quickly. The simulation of Linux programs, for one, has only met harmless programs so far, not real malware. Test every signature before you deploy it. This page describes 0.9.0, the version you can download today.</p>
   </section>
 
-  <section>
+  <section class="steps">
     <h2>From weird file to working rule</h2>
     <p>Here's roughly how a night with it goes. The screenshots all show MASW's own harmless test files.</p>
     <ol class="diff">
@@ -282,19 +282,22 @@
           <span class="why">Reads Office files, PDFs and emails, macros and all, without opening them. Saves your work as investigations. Checks every file you open against your own YARA rules.</span>
         </li>
       </ol>
-      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots above it already shipped.</figcaption>
+      <figcaption id="map-caption">The glowing dot is what's released today. The filled dots before it already shipped.</figcaption>
     </figure>
 
+    <div class="lead">
     <p>That last one is worth a peek, since plenty of trouble starts with an invoice that isn't one. MASW pulls the macros and scripts out of a document, unscrambles them, lists every link, and hands you the attachments as files of their own. It never opens the thing with Office, a PDF reader or a mail program.</p>
     <figure class="shot">
       <img src="masw-document.png" width="1400" height="860" loading="lazy" alt="The MASW document page: a macro from a Word document with its split command put together, and the line that starts it marked in red.">
       <figcaption>A Word macro, unscrambled.</figcaption>
     </figure>
     <p>Past that there's no written roadmap, so we won't make one up here. The <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/CHANGELOG.md">changelog</a> has every detail of what shipped, and the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/blob/main/docs/guide.md">guide</a> explains every page and command. If you want to try it, the newest build is on the <a href="https://github.com/Insomniac-VibeLabs/Malware-Analyzer-and-Signature-Writer/releases/latest">releases page</a>. Everything is public on <a href="https://github.com/Insomniac-VibeLabs">GitHub</a> if you want to poke around.</p>
+    </div>
   </section>
 
   <section>
     <h2>Quick questions</h2>
+    <div class="faq">
     <h3>What is MASW, in plain terms?</h3>
     <p>It's a desktop program for looking inside files you don't trust. You drop in a program, a script, an installer, a document, an email, or an archive full of files, and it shows the strings, certificates, code and likely behavior, with a reason next to everything it marks. Then you pick the parts worth hunting for and it writes the detection rules. The name is short for Malware Analyzer and Signature Writer.</p>
     <h3>Does it run the malware?</h3>
@@ -307,6 +310,7 @@
     <p>It never uploads a file. When you press Check feeds, it downloads public threat feeds, compares them on your own computer, and asks one public service (CIRCL hashlookup) about the file's hash, which is its fingerprint. Other services are only asked when you say so, and asking about a domain or an address needs a second yes. At start it also checks whether there's a newer MITRE ATT&amp;CK, which says nothing about your files and can be switched off. The exception to keep in mind is AI: if you share a file's results with a cloud agent or a model on a server, whatever it reads goes there. That's off until you allow it, file by file.</p>
     <h3>What does it run on?</h3>
     <p>64-bit Windows and Linux PCs, as one file with nothing to install. The Linux build is made for Ubuntu 22.04, Debian 12, Fedora, openSUSE or newer, and needs a kernel with Landlock (5.13 or later). It isn't code-signed, so Windows may grumble the first time. There's no macOS version, because the isolation isn't there yet.</p>
+    </div>
   </section>
 
   <section>
@@ -331,7 +335,7 @@
     </p>
   </section>
 
-  <section>
+  <section class="pairs">
     <h2>Disclaimer</h2>
     <p class="fine">Everything here, including the code, documentation, and this page, is provided "as is," without warranty of any kind, express or implied, including fitness for a particular purpose, accuracy, or non-infringement. <span class="org">Insomniac VibeLabs</span> accepts no liability for any damages, losses, or other consequences arising from use of, or reliance on, any of it.</p>
     <p class="fine">This is a hobby project, and a young one. It hasn't had independent review, so don't count on it to protect anything that matters, and handle suspicious files with care whatever tool you use. See the repository for its license terms.</p>

@@ -139,16 +139,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1a4fd254">
+<link rel="stylesheet" href="style.css?v=525e687e">
 </head>
-<body>
+<body class="project">
 
 <header class="subhead">
   <div class="wrap">
-    <a class="back" href="./">&larr; <span class="org">Insomniac VibeLabs</span></a>
-    <a href="./" aria-label="Insomniac VibeLabs home"><img class="mark" src="logo-400.jpg" alt="Insomniac VibeLabs logo" width="72" height="72" style="margin-top:1.25rem"></a>
-    <h1>enerchain</h1>
+    <a class="back" href="./"><img class="mark" src="logo-400.jpg" alt="" width="40" height="40">&larr; <span class="org">Insomniac VibeLabs</span></a>
+    <div class="name">
+    <h1><img class="emblem" src="enerchain-logo.png" alt="" width="200" height="200">enerchain</h1>
     <p class="tagline">Power is the new gold. Allegedly. We're testing the idea.</p>
+    </div>
     <div class="start">
       <p class="links">
         <a href="https://github.com/Insomniac-VibeLabs/enerchain">GitHub</a>
@@ -168,7 +169,7 @@ enerchain demo</code></pre>
 
 <main class="wrap">
 
-  <section>
+  <section class="pairs">
     <h2>The short version</h2>
     <p>Enerchain is a proposal for an electricity currency. The pitch: when a site sends more power to the grid than it takes, hardware on the wire counts it and signs for it, one token per kilowatt-hour. It takes two sealed meters to do that, one where the power is made and one where it leaves, and a public ledger only credits what both of them back up. After that, the tokens move around like any other ledger asset. The code, docs and board files live in <a href="https://github.com/Insomniac-VibeLabs/enerchain">enerchain</a> on GitHub.</p>
     <p>It also has to behave when the grid operator isn't a good guy. The operator owns the wires on the other side of the meter, so the design assumes it might try to make an honest count get ignored, lost or never started, and has a rule for each of those.</p>
@@ -177,12 +178,14 @@ enerchain demo</code></pre>
   </section>
 
   <section>
+    <div class="lead">
     <h2>How a kilowatt-hour becomes a token</h2>
     <p>Say a home array sends 10 kWh more to the grid than the house pulls from it. Here's what the design does with that.</p>
     <figure class="shot">
       <img src="og-enerchain.png" width="1280" height="720" alt="Diagram of a solar array feeding a house through one sealed meter, with a second sealed meter at the grid connection. Both meters send signed records down to a ledger.">
       <figcaption>The whole idea on one napkin. Power flows left to right, and signed records drop down to the ledger.</figcaption>
     </figure>
+    </div>
     <ol class="diff">
       <li><strong>Two meters watch the wire.</strong> One sits at the array's terminals and counts what the panels made. The other sits at the grid connection and counts what went out and what came in. Each one can count energy in both directions.</li>
       <li><strong>A chip does the adding, not a program.</strong> Each meter ticks once per watt-hour, and a small dedicated chip keeps the running totals in fixed logic. There's no port for anything outside the seal to write a number in, and the totals are meant to survive a power cut.</li>
@@ -267,7 +270,7 @@ enerchain demo</code></pre>
           <span class="why">More than one terrestrial ledger, delay-tolerant transfer between them, then planetary and system books. Same unit, bigger neighborhood.</span>
         </li>
       </ol>
-      <figcaption id="map-caption">The glowing dot is what exists today. Everything below it is planned, not built.</figcaption>
+      <figcaption id="map-caption">The glowing dot is what exists today. Everything after it is planned, not built.</figcaption>
     </figure>
 
     <p>The rough idea: get the simulation airtight, then build one real meter pair on a bench, then see whether it holds up on an actual rooftop. Phase numbers aren't release tags.</p>
@@ -276,6 +279,7 @@ enerchain demo</code></pre>
 
   <section>
     <h2>Quick questions</h2>
+    <div class="faq">
     <h3>What is Enerchain, in plain terms?</h3>
     <p>It's a proposal for an electricity currency. Coins get created when sealed meters measure power delivered to a grid, and the count is tied to the voltage, current and time the meters saw. Each reading is signed, so the signer can't later deny it, and anyone can transfer the coins on a public ledger.</p>
     <h3>Is this like Bitcoin mining?</h3>
@@ -290,6 +294,7 @@ enerchain demo</code></pre>
     <p>The software is real and runs: a Python ledger, wallet and devnet, plus chip RTL that simulates end to end and signer firmware tested on a host. The hardware is not: nothing has been built or taped out, and there's no chip layout yet. It's a research prototype with no independent review.</p>
     <h3>Is a token worth anything?</h3>
     <p>Right now, no. Nothing runs outside a test network, and the repo says its test keys and wallets must not hold value. Longer term it's an open question. Supply has no cap, and nothing lets you trade a token back for energy. Whether anyone would want to hold one is the idea being tested, not something the code proves.</p>
+    </div>
   </section>
 
   <section>
@@ -315,7 +320,7 @@ enerchain demo</code></pre>
     </p>
   </section>
 
-  <section>
+  <section class="pairs">
     <h2>Disclaimer</h2>
     <p class="fine">Everything here, including the code, documentation, and this page, is provided "as is," without warranty of any kind, express or implied, including fitness for a particular purpose, accuracy, or non-infringement. <span class="org">Insomniac VibeLabs</span> accepts no liability for any damages, losses, or other consequences arising from use of, or reliance on, any of it.</p>
     <p class="fine">This is a hobby research prototype. It isn't money, it isn't a financial product, and it hasn't had independent review, so don't count on it for anything that matters. See the repository for its license terms.</p>
